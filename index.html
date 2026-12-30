@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="de" data-region="CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung Rechner (CH 2026): ElCom 4-Komponenten-Tarif (Energie, Netznutzung inkl. 0.41 Rp. Stromreserve, Gemeinde-Abgaben, Netzzuschlag 2.30 Rp., Messtarif), 8.1 % MwSt &amp; 2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis) 100 % lokal berechnen.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung (CH 2026)">
+  <meta property="og:description" content="ElCom 2026 Schweizer Strompreis-Simulator mit 8.1 % MwSt, Netzzuschlag 2.30 Rp./kWh und der 2026er Solar-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis).">
+  <title>Stromtarif &amp; Solar CH</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <strong id="appTitle" data-text="appTitle">Stromtarif &amp; Solar CH</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">CH · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Rückgängig" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Wiederherstellen" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hilfe &amp; Einstellungen" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">ElCom- &amp; EnG-Stand 2026 (gültig ab 01.01.2026: Netzzuschlag 2.30 Rp., Netz inkl. 0.41 Rp. Stromreserve, 8.1 % MwSt, PV-Minimalvergütung ab 6.00 Rp./kWh). Ab 2027 bitte neue Tarife auf strompreis.elcom.admin.ch &amp; bfe.admin.ch prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Gespeicherte Einstellungen hatten ein neueres oder unlesbares Format. Sichere Standardwerte sind aktiv.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Gespeicherte Daten zurücksetzen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Jährliche Netto-Stromrechnung (inkl. 8.1 % MwSt − PV)</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Effektiv 30.07 Rp./kWh inkl. MwSt</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="netAnnualBillOut" dir="ltr">CHF 1'352.98 / Jahr</output>
+            <span id="netMonthlyBillOut" class="sub-metric num" dir="ltr">CHF 112.75 / Mt.</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barEnergyLabel">Energie (netto)</span>
+              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:98%"></span></div>
+              <strong id="barEnergyVal" class="bar-val num" dir="ltr">CHF 544.95</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barGridLabel">Netz &amp; Mess.</span>
+              <div class="bar-track"><span id="barGridFill" class="bar-fill bar-grid" style="width:100%"></span></div>
+              <strong id="barGridVal" class="bar-val num" dir="ltr">CHF 558.15</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barLeviesVatLabel">Abgaben &amp; MwSt</span>
+              <div class="bar-track"><span id="barLeviesVatFill" class="bar-fill bar-levies" style="width:45%"></span></div>
+              <strong id="barLeviesVatVal" class="bar-val num" dir="ltr">CHF 249.88</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barPvCreditLabel">PV-Gutschrift</span>
+              <div class="bar-track"><span id="barPvCreditFill" class="bar-fill bar-pv" style="width:0%"></span></div>
+              <strong id="barPvCreditVal" class="bar-val num accent-text" dir="ltr">CHF 0.00</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiEffUnitLabel">Effektiver Preis (Brutto)</span>
+              <strong id="effGrossUnitOut" class="num" dir="ltr">30.07 Rp./kWh</strong>
+              <small id="effNetUnitSub" class="cell-sub num" dir="ltr">27.81 Rp./kWh exkl. MwSt</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiGrossBillLabel">Brutto-Bezug (inkl. MwSt)</span>
+              <strong id="grossBillOut" class="num" dir="ltr">CHF 1'352.98</strong>
+              <small id="vatSub" class="cell-sub num" dir="ltr">davon 8.1 % MwSt: CHF 101.38</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiPvCreditLabel">PV-Rücklieferung / Jahr</span>
+              <strong id="pvCreditOut" class="num" dir="ltr">CHF 0.00 / Jahr</strong>
+              <small id="pvRateSub" class="cell-sub num">Keine Einspeisung (0 kWh)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiFedLeviesLabel">Netzzuschlag (Bund)</span>
+              <strong id="federalLeviesOut" class="num" dir="ltr">2.30 Rp./kWh</strong>
+              <small class="cell-sub num" data-text="kpiFedLeviesSub">Art. 35 EnG (Netz inkl. 0.41 Reserve)</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2026 · 8.1 % MwSt · EnG Art. 15 Abs. 1bis</p>
+          <div class="trace-meta" dir="ltr">
+            <span data-text="traceLabel">Aktives Regelwerk:</span>
+            <code id="traceRuleVal">ch-elcom-2026 · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Meinen Verbrauch, Tarife &amp; #-Link beim Teilen einbeziehen</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Teilen</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Kopieren</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Drucken</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Berechnung markieren und kopieren:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Schliessen</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field preset-field">
+            <span class="label" data-text="presetLabel">ElCom-Haushaltsprofile (CH 2026 · PV-Werte als Beispiel)</span>
+            <div class="preset-grid" role="group">
+              <button id="presetH2Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetH2">H2 · 2'500</button>
+              <button id="presetH4Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetH4">H4 · 4'500</button>
+              <button id="presetH8Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetH8">H8 · 7'500 + PV</button>
+              <button id="presetH7Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetH7">H7 · 13'000 + PV</button>
+            </div>
+          </div>
+
+          <div class="statutory-box">
+            <strong data-text="statutoryBoxTitle">2026: Netzzuschlag 2.30 Rp. (Netz inkl. 0.41 Rp. Stromreserve) · 8.1 % MwSt</strong>
+            <small data-text="statutoryBoxDetail">ElCom-H4-Median 2026: 27.7 Rp. exkl. MwSt · EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis PV-Min. (quartalsweise; 30–&lt;150 kW mit Eigenverbrauch = 180 ÷ kW Rp.).</small>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="annualKwhInput" class="label" data-text="annualKwhLabel">Jahresverbrauch (kWh)</label>
+              <div class="stepper">
+                <button id="kwhDown" type="button" aria-label="-500 kWh">−500</button>
+                <input size="1" id="annualKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100000" value="4500" dir="ltr">
+                <button id="kwhUp" type="button" aria-label="+500 kWh">+500</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="meterFeeInput" class="label" data-text="meterFeeLabel">Messtarif Netto (CHF/Jahr)</label>
+              <div class="stepper">
+                <button id="meterDown" type="button" aria-label="-10 CHF">−10</button>
+                <input size="1" id="meterFeeInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="2000.00" value="74.40" dir="ltr">
+                <button id="meterUp" type="button" aria-label="+10 CHF">+10</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid-3">
+            <div class="field">
+              <label for="energyRpInput" class="label" data-text="energyRpLabel">Energie (Rp./kWh)</label>
+              <div class="stepper stepper-compact">
+                <button id="energyDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
+                <input size="1" id="energyRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="80.00" value="12.11" dir="ltr">
+                <button id="energyUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="gridRpInput" class="label" data-text="gridRpLabel">Netz (inkl. Reserve)</label>
+              <div class="stepper stepper-compact">
+                <button id="gridDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
+                <input size="1" id="gridRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="50.00" value="10.75" dir="ltr">
+                <button id="gridUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="abgabenRpInput" class="label" data-text="abgabenRpLabel">Abgaben (Rp.)</label>
+              <div class="stepper stepper-compact">
+                <button id="abgabenDown" type="button" aria-label="-0.25 Rp." data-text="stepQuarterDown">−0.25</button>
+                <input size="1" id="abgabenRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="20.00" value="1.00" dir="ltr">
+                <button id="abgabenUp" type="button" aria-label="+0.25 Rp." data-text="stepQuarterUp">+0.25</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="pvExportKwhInput" class="label" data-text="pvExportKwhLabel">PV-Einspeisung (kWh/Jahr)</label>
+              <div class="stepper">
+                <button id="pvExportDown" type="button" aria-label="-500 kWh">−500</button>
+                <input size="1" id="pvExportKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100000" value="0" dir="ltr">
+                <button id="pvExportUp" type="button" aria-label="+500 kWh">+500</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pvRefPriceInput" class="label" data-text="pvRefPriceLabel">BFE-Referenzpreis (Rp./kWh)</label>
+              <div class="stepper">
+                <button id="pvRefDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
+                <input size="1" id="pvRefPriceInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.000" data-max="40.000" value="5.500" dir="ltr">
+                <button id="pvRefUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="pvTierLabel">PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis · Jahresschätzung)</span>
+            <div class="seg-row-3" role="group">
+              <button type="button" class="seg-btn" data-pv-tier="lt30" aria-pressed="true" data-text="tierLt30">&lt; 30 kW · min. 6.00 Rp.</button>
+              <button type="button" class="seg-btn" data-pv-tier="full30to150" aria-pressed="false" data-text="tierFull30to150">30–&lt;150 kW voll · 6.20</button>
+              <button type="button" class="seg-btn" data-pv-tier="ge150" aria-pressed="false" data-text="tierGe150">≥ 150 kW · Marktpreis</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Hilfe &amp; Einstellungen</h2>
+      <button id="close" aria-label="Schliessen">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Sprache</label>
+      <select id="language" aria-label="Sprache"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">App-Link teilen</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">ElCom-Strompreise 2026, Netzzuschlag &amp; 8.1 % MwSt</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis)</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Rechtlicher Hinweis &amp; Datenschutz</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Nach Updates suchen und installieren</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="ch-strom-gemeinde.html">
+      <span data-text="download">Offline-HTML herunterladen</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Versionsverlauf</summary>
+      <div class="current-version"><span data-text="pastCurrent">Aktuelle Version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Alle Versionen anzeigen</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Weitere Apps von TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ch-strom-gemeinde&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Rückgängig</button>
+  </div>
+</body>
+</html>

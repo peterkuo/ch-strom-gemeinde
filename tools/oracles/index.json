@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ch-strom-gemeinde",
+  "cases": [
+    {
+      "id": "CH-STROM-01-DEFAULT-H4-4500KWH-MEDIAN",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ElCom-2026-H4-Median-2025-09-09",
+        "EnG-Art-35-Netzzuschlag-2.30Rp",
+        "ElCom-Grid-Includes-Stromreserve-0.41Rp",
+        "MWSTG-8.1pct"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "0",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "variableNetUnitCRp": "2616",
+        "energyAnnualNetRappen": "54495",
+        "gridAnnualNetRappen": "48375",
+        "abgabenAnnualNetRappen": "4500",
+        "federalAnnualNetRappen": "10350",
+        "meterAnnualNetRappen": "7440",
+        "totalAnnualNetRappen": "125160",
+        "vatAnnualRappen": "10138",
+        "grossTotalAnnualRappen": "135298",
+        "grossMonthlyRappen": "11275",
+        "hasConsumption": true,
+        "effectiveNetUnitCRp": "2781",
+        "effectiveGrossUnitCRp": "3007",
+        "pvFloorMRp": "6000",
+        "effectivePvRateMRp": "6000",
+        "pvFloorActive": false,
+        "pvCreditAnnualRappen": "0",
+        "pvFloorBonusAnnualRappen": "0",
+        "netAnnualBillRappen": "135298",
+        "netMonthlyBillRappen": "11275",
+        "billStatusCode": 1
+      },
+      "derivation": [
+        "Variable net unit = 12.11 (Energy) + 10.75 (Grid incl. 0.41 Rp. Stromreserve) + 1.00 (Municipal) + 2.30 (Art. 35 EnG Netzzuschlag) = 26.16 Rp./kWh",
+        "4500 kWh components net: 544.95 + 483.75 + 45.00 + 103.50 + 74.40 meter = 1251.60 CHF net",
+        "8.1% MwSt = round_half_up(125160 * 81 / 1000) = 101.38 CHF -> Gross = 1352.98 CHF/yr (112.75 CHF/mo, 30.07 Rp./kWh gross, 27.81 Rp./kWh net)"
+      ]
+    },
+    {
+      "id": "CH-STROM-02-H2-2500KWH-APT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ElCom-2026-Tarifdeklaration-H2-2500kWh"
+      ],
+      "input": {
+        "annualKwh": "2500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "0",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "energyAnnualNetRappen": "30275",
+        "gridAnnualNetRappen": "26875",
+        "abgabenAnnualNetRappen": "2500",
+        "federalAnnualNetRappen": "5750",
+        "totalAnnualNetRappen": "72840",
+        "vatAnnualRappen": "5900",
+        "grossTotalAnnualRappen": "78740",
+        "grossMonthlyRappen": "6562",
+        "effectiveNetUnitCRp": "2914",
+        "effectiveGrossUnitCRp": "3150",
+        "netAnnualBillRappen": "78740",
+        "billStatusCode": 1
+      },
+      "derivation": [
+        "2500 kWh net = 302.75 + 268.75 + 25.00 + 57.50 + 74.40 = 728.40 CHF; +8.1% MwSt (59.00) = 787.40 CHF/yr (65.62 CHF/mo)"
+      ]
+    },
+    {
+      "id": "CH-STROM-03-H8-7500KWH-PV-FLOOR-ACTIVE",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ElCom-2026-Tarifdeklaration-H8-7500kWh",
+        "EnG-Art-15-Abs-1bis-EnV-Art-12-Abs-1bis"
+      ],
+      "input": {
+        "annualKwh": "7500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "2500",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "totalAnnualNetRappen": "203640",
+        "vatAnnualRappen": "16495",
+        "grossTotalAnnualRappen": "220135",
+        "pvFloorMRp": "6000",
+        "effectivePvRateMRp": "6000",
+        "pvFloorActive": true,
+        "pvCreditAnnualRappen": "15000",
+        "pvFloorBonusAnnualRappen": "1250",
+        "netAnnualBillRappen": "205135",
+        "netMonthlyBillRappen": "17095",
+        "billStatusCode": 1
+      },
+      "derivation": [
+        "ElCom H8 (7500 kWh) gross = 2201.35 CHF; 2500 kWh PV <30 kW at 5.500 Rp. ref price is floored to 6.000 Rp./kWh -> 150.00 CHF credit (+12.50 CHF floor protection)",
+        "Net annual bill = 2201.35 - 150.00 = 2051.35 CHF/yr (170.95 CHF/mo)"
+      ]
+    },
+    {
+      "id": "CH-STROM-04-H7-13000KWH-PV-4500",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ElCom-2026-Tarifdeklaration-H7-13000kWh",
+        "EnG-Art-15-Abs-1bis-EnV-Art-12-Abs-1bis"
+      ],
+      "input": {
+        "annualKwh": "13000",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "4500",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "totalAnnualNetRappen": "347520",
+        "vatAnnualRappen": "28149",
+        "grossTotalAnnualRappen": "375669",
+        "effectivePvRateMRp": "6000",
+        "pvFloorActive": true,
+        "pvCreditAnnualRappen": "27000",
+        "pvFloorBonusAnnualRappen": "2250",
+        "netAnnualBillRappen": "348669",
+        "netMonthlyBillRappen": "29056",
+        "billStatusCode": 1
+      },
+      "derivation": [
+        "ElCom H7 (13000 kWh) gross = 3756.69 CHF; 4500 kWh PV floored to 6.000 Rp./kWh -> 270.00 CHF credit (+22.50 CHF floor bonus); net = 3486.69 CHF/yr"
+      ]
+    },
+    {
+      "id": "CH-STROM-05-ZERO-KWH-METER-ONLY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ch-strom-gemeinde/zero-kwh-div-guard"
+      ],
+      "input": {
+        "annualKwh": "0",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "0",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "energyAnnualNetRappen": "0",
+        "gridAnnualNetRappen": "0",
+        "abgabenAnnualNetRappen": "0",
+        "federalAnnualNetRappen": "0",
+        "totalAnnualNetRappen": "7440",
+        "vatAnnualRappen": "603",
+        "grossTotalAnnualRappen": "8043",
+        "grossMonthlyRappen": "670",
+        "hasConsumption": false,
+        "effectiveNetUnitCRp": "0",
+        "effectiveGrossUnitCRp": "0",
+        "netAnnualBillRappen": "8043",
+        "billStatusCode": 1
+      },
+      "derivation": [
+        "0 kWh leaves only Messtarif 74.40 CHF + 8.1% MwSt (6.03 CHF) = 80.43 CHF/yr and guards division by zero on effective Rp./kWh"
+      ]
+    },
+    {
+      "id": "CH-STROM-06-PV-Q1-2026-10266-ABOVE-FLOOR",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "BFE-Referenz-Marktpreis-Q1-2026-10.266Rp",
+        "EnG-Art-15-Abs-1bis"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "3000",
+        "pvRefPriceRp": "10.266",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "effectivePvRateMRp": "10266",
+        "pvFloorActive": false,
+        "pvCreditAnnualRappen": "30798",
+        "pvFloorBonusAnnualRappen": "0",
+        "netAnnualBillRappen": "104500",
+        "netMonthlyBillRappen": "8708"
+      },
+      "derivation": [
+        "3-decimal BFE Q1 2026 reference price 10.266 Rp./kWh > 6.000 Rp. floor -> 3000 * 10266 / 1000 = 307.98 CHF credit, net = 1352.98 - 307.98 = 1045.00 CHF/yr"
+      ]
+    },
+    {
+      "id": "CH-STROM-07-PV-Q2-2026-3896-FLOOR-ACTIVE",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "BFE-Referenz-Marktpreis-Q2-2026-3.896Rp",
+        "EnV-Art-12-Abs-1bis-PV-Floor-6.00Rp"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "3000",
+        "pvRefPriceRp": "3.896",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "effectivePvRateMRp": "6000",
+        "pvFloorActive": true,
+        "pvCreditAnnualRappen": "18000",
+        "pvFloorBonusAnnualRappen": "6312",
+        "netAnnualBillRappen": "117298",
+        "netMonthlyBillRappen": "9775"
+      },
+      "derivation": [
+        "3-decimal BFE Q2 2026 reference price 3.896 Rp./kWh < 6.000 Rp. floor -> floored to 6.000 Rp. (180.00 CHF credit), floor bonus = 3000 * 2.104 = 63.12 CHF"
+      ]
+    },
+    {
+      "id": "CH-STROM-08-PV-FULL-30TO150-FLOOR-620",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "EnV-Art-12-Abs-1bis-PV-Floor-6.20Rp-Volleinspeiser"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "10000",
+        "pvRefPriceRp": "4.200",
+        "pvTier": "full30to150"
+      },
+      "expected": {
+        "pvFloorMRp": "6200",
+        "effectivePvRateMRp": "6200",
+        "pvFloorActive": true,
+        "pvCreditAnnualRappen": "62000",
+        "pvFloorBonusAnnualRappen": "20000",
+        "netAnnualBillRappen": "73298",
+        "netMonthlyBillRappen": "6108"
+      },
+      "derivation": [
+        "30-<150 kW Volleinspeiser (no self-consumption) gets 6.200 Rp./kWh statutory floor -> 10000 kWh * 6.200 = 620.00 CHF credit (+200.00 CHF floor protection over 4.200 Rp.)"
+      ]
+    },
+    {
+      "id": "CH-STROM-09-PV-GE150-NO-FLOOR",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "EnV-Art-12-Abs-1bis-PV-GE150-No-Floor"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "10000",
+        "pvRefPriceRp": "3.896",
+        "pvTier": "ge150"
+      },
+      "expected": {
+        "pvFloorMRp": "0",
+        "effectivePvRateMRp": "3896",
+        "pvFloorActive": false,
+        "pvCreditAnnualRappen": "38960",
+        "pvFloorBonusAnnualRappen": "0",
+        "netAnnualBillRappen": "96338",
+        "netMonthlyBillRappen": "8028"
+      },
+      "derivation": [
+        ">= 150 kW PV has no statutory floor (0.000 Rp.) -> 10000 kWh settled at 3.896 Rp./kWh = 389.60 CHF credit"
+      ]
+    },
+    {
+      "id": "CH-STROM-10-NET-SOLAR-SURPLUS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "EnV-Art-12-Abs-1bis-PV-Floor-6.00Rp"
+      ],
+      "input": {
+        "annualKwh": "2500",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "16000",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "grossTotalAnnualRappen": "78740",
+        "pvCreditAnnualRappen": "96000",
+        "pvFloorBonusAnnualRappen": "8000",
+        "netAnnualBillRappen": "-17260",
+        "netMonthlyBillRappen": "-1438",
+        "billStatusCode": -1
+      },
+      "derivation": [
+        "16000 kWh PV credit (960.00 CHF) exceeds gross bill (787.40 CHF) -> Net annual surplus of -172.60 CHF (-14.38 CHF/mo, billStatusCode = -1)"
+      ]
+    },
+    {
+      "id": "CH-STROM-11-EXACT-ZERO-NET-BILL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ch-strom-gemeinde/exact-zero-bill"
+      ],
+      "input": {
+        "annualKwh": "1000",
+        "energyRp": "12.00",
+        "gridRp": "10.00",
+        "abgabenRp": "0.00",
+        "meterFeeAnnualChf": "0.00",
+        "pvExportKwh": "4378",
+        "pvRefPriceRp": "6.000",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "totalAnnualNetRappen": "24300",
+        "vatAnnualRappen": "1968",
+        "grossTotalAnnualRappen": "26268",
+        "pvCreditAnnualRappen": "26268",
+        "netAnnualBillRappen": "0",
+        "netMonthlyBillRappen": "0",
+        "billStatusCode": 0
+      },
+      "derivation": [
+        "Gross bill = 243.00 + 19.68 VAT = 262.68 CHF; PV credit = 4378 * 6.000 / 1000 = 262.68 CHF -> exact 0.00 CHF net bill (billStatusCode = 0)"
+      ]
+    },
+    {
+      "id": "CH-STROM-12-ALL-ZERO-INPUTS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ch-strom-gemeinde/all-zero-guard"
+      ],
+      "input": {
+        "annualKwh": "0",
+        "energyRp": "0.00",
+        "gridRp": "0.00",
+        "abgabenRp": "0.00",
+        "meterFeeAnnualChf": "0.00",
+        "pvExportKwh": "0",
+        "pvRefPriceRp": "0.000",
+        "pvTier": "ge150"
+      },
+      "expected": {
+        "variableNetUnitCRp": "230",
+        "totalAnnualNetRappen": "0",
+        "vatAnnualRappen": "0",
+        "grossTotalAnnualRappen": "0",
+        "hasConsumption": false,
+        "effectiveNetUnitCRp": "0",
+        "effectiveGrossUnitCRp": "0",
+        "pvCreditAnnualRappen": "0",
+        "netAnnualBillRappen": "0",
+        "billStatusCode": 0
+      },
+      "derivation": [
+        "All zero inputs yield 0.00 CHF net bill with statutory Netzzuschlag floor at 2.30 Rp./kWh"
+      ]
+    },
+    {
+      "id": "CH-STROM-13-HIGH-MUNICIPAL-TARIFF",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ElCom-2026-Municipal-Dispersion"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "22.50",
+        "gridRp": "16.80",
+        "abgabenRp": "3.50",
+        "meterFeeAnnualChf": "144.00",
+        "pvExportKwh": "0",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "variableNetUnitCRp": "4510",
+        "totalAnnualNetRappen": "217350",
+        "vatAnnualRappen": "17605",
+        "grossTotalAnnualRappen": "234955",
+        "grossMonthlyRappen": "19580",
+        "effectiveNetUnitCRp": "4830",
+        "effectiveGrossUnitCRp": "5221",
+        "netAnnualBillRappen": "234955"
+      },
+      "derivation": [
+        "High-cost municipality (45.10 Rp. variable net + 144 CHF meter) -> 2173.50 net + 176.05 VAT = 2349.55 CHF/yr (52.21 Rp./kWh gross)"
+      ]
+    },
+    {
+      "id": "CH-STROM-14-LOW-HYDRO-CANTON",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ElCom-2026-Municipal-Dispersion"
+      ],
+      "input": {
+        "annualKwh": "4500",
+        "energyRp": "7.20",
+        "gridRp": "6.40",
+        "abgabenRp": "0.50",
+        "meterFeeAnnualChf": "48.00",
+        "pvExportKwh": "0",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "variableNetUnitCRp": "1640",
+        "totalAnnualNetRappen": "78600",
+        "vatAnnualRappen": "6367",
+        "grossTotalAnnualRappen": "84967",
+        "grossMonthlyRappen": "7081",
+        "effectiveNetUnitCRp": "1747",
+        "effectiveGrossUnitCRp": "1888",
+        "netAnnualBillRappen": "84967"
+      },
+      "derivation": [
+        "Low-cost Alpine hydro municipality (16.40 Rp. variable net + 48 CHF meter) -> 786.00 net + 63.67 VAT = 849.67 CHF/yr (18.88 Rp./kWh gross)"
+      ]
+    },
+    {
+      "id": "CH-STROM-15-MAX-BOUNDARY-100000KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ch-strom-gemeinde/max-kwh-boundary"
+      ],
+      "input": {
+        "annualKwh": "100000",
+        "energyRp": "12.11",
+        "gridRp": "10.75",
+        "abgabenRp": "1.00",
+        "meterFeeAnnualChf": "74.40",
+        "pvExportKwh": "100000",
+        "pvRefPriceRp": "5.500",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "totalAnnualNetRappen": "2623440",
+        "vatAnnualRappen": "212499",
+        "grossTotalAnnualRappen": "2835939",
+        "pvCreditAnnualRappen": "600000",
+        "pvFloorBonusAnnualRappen": "50000",
+        "netAnnualBillRappen": "2235939",
+        "netMonthlyBillRappen": "186328"
+      },
+      "derivation": [
+        "100000 kWh max boundary: net 26234.40 + VAT 2124.99 = 28359.39 CHF - 6000.00 PV credit = 22359.39 CHF/yr"
+      ]
+    },
+    {
+      "id": "CH-STROM-16-TRUE-HALF-UP-MIDPOINTS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ch-elcom-2026",
+      "sourceRefs": [
+        "ch-strom-gemeinde/true-half-up-midpoints"
+      ],
+      "input": {
+        "annualKwh": "1001",
+        "energyRp": "10.50",
+        "gridRp": "10.50",
+        "abgabenRp": "0.50",
+        "meterFeeAnnualChf": "50.00",
+        "pvExportKwh": "100",
+        "pvRefPriceRp": "6.255",
+        "pvTier": "lt30"
+      },
+      "expected": {
+        "energyAnnualNetRappen": "10511",
+        "gridAnnualNetRappen": "10511",
+        "abgabenAnnualNetRappen": "501",
+        "federalAnnualNetRappen": "2302",
+        "totalAnnualNetRappen": "28825",
+        "vatAnnualRappen": "2335",
+        "grossTotalAnnualRappen": "31160",
+        "pvCreditAnnualRappen": "626",
+        "pvFloorBonusAnnualRappen": "0",
+        "netAnnualBillRappen": "30534",
+        "netMonthlyBillRappen": "2545"
+      },
+      "derivation": [
+        "Verifies 4 genuine exact .5 Rappen HALF_UP midpoints: energy 1001*1050/100=10510.5->10511, grid 10510.5->10511, abgaben 1001*50/100=500.5->501, pvCredit 100*6255/1000=625.5->626"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "CH-STROM-AMOUNT-001: Exact Swiss Rappen / Rp./kWh (0.00 .. 2000.00) with Swiss decimal dot, rejecting apostrophe/comma grouping (1'000) and sub-Rappen precision (74.405)",
+      "digits": 2,
+      "decimal": ".",
+      "group": "'",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "200000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1'000",
+        null
+      ],
+      "extra": [
+        [
+          "74.40",
+          7440
+        ],
+        [
+          "12.11",
+          1211
+        ],
+        [
+          "2000.00",
+          200000
+        ],
+        [
+          "2000.01",
+          null
+        ],
+        [
+          "74.405",
+          null
+        ],
+        [
+          "1,234.56",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "annualKwhField": {
+        "basis": "CH-STROM-FIELD-KWH-001: Annual consumption accepts integer 0..100000 kWh and retracts on decimals, negatives, or >100000",
+        "field": "annualKwh",
+        "outputId": "grossTotalAnnualRappen",
+        "valid": [
+          "4500",
+          135298
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "4500.5",
+            null
+          ],
+          [
+            "100001",
+            null
+          ],
+          [
+            "0",
+            8043
+          ],
+          [
+            "2500",
+            78740
+          ]
+        ]
+      },
+      "energyRpField": {
+        "basis": "CH-STROM-FIELD-ENERGY-001: Municipal energy tariff accepts 0.00..80.00 Rp./kWh and retracts on invalid precision or out-of-range values",
+        "field": "energyRp",
+        "outputId": "grossTotalAnnualRappen",
+        "valid": [
+          "12.11",
+          135298
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "12.115",
+            null
+          ],
+          [
+            "80.01",
+            null
+          ],
+          [
+            "0.00",
+            76389
+          ]
+        ]
+      },
+      "gridRpField": {
+        "basis": "CH-STROM-FIELD-GRID-001: Netznutzung accepts 0.00..50.00 Rp./kWh and retracts on invalid values",
+        "field": "gridRp",
+        "outputId": "grossTotalAnnualRappen",
+        "valid": [
+          "10.75",
+          135298
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.50",
+            null
+          ],
+          [
+            "10.755",
+            null
+          ],
+          [
+            "50.01",
+            null
+          ],
+          [
+            "0.00",
+            83005
+          ]
+        ]
+      },
+      "pvExportKwhField": {
+        "basis": "CH-STROM-FIELD-PVEXPORT-001: PV export accepts integer 0..100000 kWh and retracts on decimals, negatives, or >100000",
+        "field": "pvExportKwh",
+        "outputId": "netAnnualBillRappen",
+        "valid": [
+          "0",
+          135298
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50",
+            null
+          ],
+          [
+            "2500.5",
+            null
+          ],
+          [
+            "100001",
+            null
+          ],
+          [
+            "2500",
+            120298
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "pvFloorThreshold6000": {
+        "basis": "CH-STROM-BOUNDARY-PVFLOOR-6000: For <30 kW PV (1000 kWh export), crossing 3-decimal pvRefPriceRp 5.999 -> 6.000 -> 6.001 transitions effectivePvRateMRp from statutory 6.000 Rp. floor to market 6.001 Rp.",
+        "field": "pvRefPriceRp",
+        "outputId": "effectivePvRateMRp",
+        "before": [
+          {
+            "pvExportKwh": "1000",
+            "pvTier": "lt30",
+            "pvRefPriceRp": "5.999"
+          },
+          6000
+        ],
+        "at": [
+          {
+            "pvExportKwh": "1000",
+            "pvTier": "lt30",
+            "pvRefPriceRp": "6.000"
+          },
+          6000
+        ],
+        "after": [
+          {
+            "pvExportKwh": "1000",
+            "pvTier": "lt30",
+            "pvRefPriceRp": "6.001"
+          },
+          6001
+        ]
+      },
+      "netBillSurplusCrossover": {
+        "basis": "CH-STROM-BOUNDARY-SURPLUS: At 1000 kWh (12.00 energy, 10.00 grid, 0 abgaben, 0 meter) and 6.000 Rp. PV rate, pvExportKwh 4377 -> 4378 -> 4379 crosses netAnnualBillRappen from +6 -> 0 -> -6 Rappen",
+        "field": "pvExportKwh",
+        "outputId": "netAnnualBillRappen",
+        "before": [
+          {
+            "annualKwh": "1000",
+            "energyRp": "12.00",
+            "gridRp": "10.00",
+            "abgabenRp": "0.00",
+            "meterFeeAnnualChf": "0.00",
+            "pvRefPriceRp": "6.000",
+            "pvTier": "lt30",
+            "pvExportKwh": "4377"
+          },
+          6
+        ],
+        "at": [
+          {
+            "annualKwh": "1000",
+            "energyRp": "12.00",
+            "gridRp": "10.00",
+            "abgabenRp": "0.00",
+            "meterFeeAnnualChf": "0.00",
+            "pvRefPriceRp": "6.000",
+            "pvTier": "lt30",
+            "pvExportKwh": "4378"
+          },
+          0
+        ],
+        "after": [
+          {
+            "annualKwh": "1000",
+            "energyRp": "12.00",
+            "gridRp": "10.00",
+            "abgabenRp": "0.00",
+            "meterFeeAnnualChf": "0.00",
+            "pvRefPriceRp": "6.000",
+            "pvTier": "lt30",
+            "pvExportKwh": "4379"
+          },
+          -6
+        ]
+      },
+      "zeroKwhDivisionGuard": {
+        "basis": "CH-STROM-BOUNDARY-ZERO-KWH: Transitioning annualKwh 0 -> 1 -> 2 activates hasConsumption cleanly without division by zero",
+        "field": "annualKwh",
+        "outputId": "grossTotalAnnualRappen",
+        "before": [
+          {
+            "annualKwh": "0"
+          },
+          8043
+        ],
+        "at": [
+          {
+            "annualKwh": "1"
+          },
+          8071
+        ],
+        "after": [
+          {
+            "annualKwh": "2"
+          },
+          8100
+        ]
+      }
+    }
+  }
+}
