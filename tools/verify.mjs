@@ -54,8 +54,31 @@ test('(A) class CH region UI: de + en locales, complete labels, safe fallback to
   assert.equal(detectLanguage([], 'it-CH'), 'en');
 });
 
-test('Switzerland 2026 ElCom 4-component tariff (no Stromreserve double-count), 8.1% MwSt & EnG Art. 15 Abs. 1bis PV floor', () => {
-  // 1. Default H4 4,500 kWh ElCom 2026 median components (Grid 10.75 Rp. already includes 0.41 Rp. Stromreserve)
+test('Switzerland 2027 (and historical 2026) ElCom 4-component tariff, 8.1% MwSt & EnG Art. 15 / EnV Art. 12a PV floor', () => {
+  // 1a. Default 2027 H4 4,500 kWh ElCom 2027 median components (Grid 10.94 Rp. already includes 0.55 Rp. Swissgrid)
+  const h4_2027 = computeSwissStrom({
+    annualKwh: '4500',
+    energyRp: '11.35',
+    gridRp: '10.94',
+    abgabenRp: '1.00',
+    meterFeeAnnualChf: '78.48',
+    pvExportKwh: '0',
+    pvRefPriceRp: '5.500',
+    pvTier: 'lt30',
+    evaluationDate: '2027-01-01'
+  });
+  assert.equal(h4_2027.ok, true);
+  assert.equal(h4_2027.snapshot.ruleSetId, 'ch-elcom-2027');
+  assert.equal(h4_2027.variableNetUnitCRp, 2559);
+  assert.equal(h4_2027.totalAnnualNetRappen, 123003);
+  assert.equal(h4_2027.vatAnnualRappen, 9963);
+  assert.equal(h4_2027.grossTotalAnnualRappen, 132966);
+  assert.equal(h4_2027.effectiveNetUnitCRp, 2733);
+  assert.equal(h4_2027.effectiveGrossUnitCRp, 2955);
+  assert.equal(h4_2027.netAnnualBillRappen, 132966);
+  assert.equal(h4_2027.billStatusCode, 1);
+
+  // 1b. Historical 2026 H4 4,500 kWh ElCom 2026 median components preserved separately (ch-elcom-2026)
   const h4 = computeSwissStrom({
     annualKwh: '4500',
     energyRp: '12.11',
@@ -64,9 +87,11 @@ test('Switzerland 2026 ElCom 4-component tariff (no Stromreserve double-count), 
     meterFeeAnnualChf: '74.40',
     pvExportKwh: '0',
     pvRefPriceRp: '5.500',
-    pvTier: 'lt30'
+    pvTier: 'lt30',
+    evaluationDate: '2026-06-15'
   });
   assert.equal(h4.ok, true);
+  assert.equal(h4.snapshot.ruleSetId, 'ch-elcom-2026');
   assert.equal(h4.variableNetUnitCRp, 2616);
   assert.equal(h4.totalAnnualNetRappen, 125160);
   assert.equal(h4.vatAnnualRappen, 10138);
@@ -76,7 +101,7 @@ test('Switzerland 2026 ElCom 4-component tariff (no Stromreserve double-count), 
   assert.equal(h4.netAnnualBillRappen, 135298);
   assert.equal(h4.billStatusCode, 1);
 
-  // 2. H8 7,500 kWh + 2,500 kWh PV (<30 kW floor 6.00 Rp. active over 5.500 Rp. ref price)
+  // 2. 2027 H8 7,500 kWh + 2,500 kWh PV (<30 kW floor 6.00 Rp. active over 5.500 Rp. ref price)
   const h8 = computeSwissStrom({
     annualKwh: '7500',
     pvExportKwh: '2500',
@@ -87,7 +112,7 @@ test('Switzerland 2026 ElCom 4-component tariff (no Stromreserve double-count), 
   assert.equal(h8.effectivePvRateMRp, 6000);
   assert.equal(h8.pvCreditAnnualRappen, 15000);
   assert.equal(h8.pvFloorBonusAnnualRappen, 1250);
-  assert.equal(h8.netAnnualBillRappen, 205135);
+  assert.equal(h8.netAnnualBillRappen, 200955);
 
   // 3. 3-decimal BFE quarterly reference prices (Q1 2026: 10.266 Rp. > floor; Q2 2026: 3.896 Rp. < floor)
   const q1 = computeSwissStrom({ pvExportKwh: '3000', pvRefPriceRp: '10.266', pvTier: 'lt30' });
@@ -95,7 +120,7 @@ test('Switzerland 2026 ElCom 4-component tariff (no Stromreserve double-count), 
   assert.equal(q1.effectivePvRateMRp, 10266);
   assert.equal(q1.pvFloorActive, false);
   assert.equal(q1.pvCreditAnnualRappen, 30798);
-  assert.equal(q1.netAnnualBillRappen, 104500);
+  assert.equal(q1.netAnnualBillRappen, 102168);
 
   const q2 = computeSwissStrom({ pvExportKwh: '3000', pvRefPriceRp: '3.896', pvTier: 'lt30' });
   assert.equal(q2.ok, true);
@@ -115,23 +140,23 @@ test('Switzerland 2026 ElCom 4-component tariff (no Stromreserve double-count), 
 
   // 5. Net solar surplus (billStatusCode === -1) & exact zero bill (billStatusCode === 0)
   const surplus = computeSwissStrom({ annualKwh: '2500', pvExportKwh: '16000', pvRefPriceRp: '5.500', pvTier: 'lt30' });
-  assert.equal(surplus.netAnnualBillRappen, -17260);
+  assert.equal(surplus.netAnnualBillRappen, -18359);
   assert.equal(surplus.billStatusCode, -1);
 
   const exactZero = computeSwissStrom({ annualKwh: '1000', energyRp: '12.00', gridRp: '10.00', abgabenRp: '0.00', meterFeeAnnualChf: '0.00', pvExportKwh: '4378', pvRefPriceRp: '6.000', pvTier: 'lt30' });
   assert.equal(exactZero.netAnnualBillRappen, 0);
   assert.equal(exactZero.billStatusCode, 0);
 
-  // 6. Zero kWh division guard
+  // 6. Zero kWh division guard (2027 meter CHF 78.48 + 8.1% MwSt = 84.84 CHF)
   const zeroKwh = computeSwissStrom({ annualKwh: '0' });
   assert.equal(zeroKwh.ok, true);
   assert.equal(zeroKwh.hasConsumption, false);
-  assert.equal(zeroKwh.grossTotalAnnualRappen, 8043);
+  assert.equal(zeroKwh.grossTotalAnnualRappen, 8484);
   assert.equal(zeroKwh.effectiveGrossUnitCRp, 0);
 
   // 7. P2-01: Numeric descriptor units match string units (energyRp: 12 === '12.00')
-  const numMajor = computeSwissStrom({ energyRp: 12, gridRp: 10.75, pvRefPriceRp: 10.266, pvExportKwh: 1000 });
-  const strMajor = computeSwissStrom({ energyRp: '12.00', gridRp: '10.75', pvRefPriceRp: '10.266', pvExportKwh: '1000' });
+  const numMajor = computeSwissStrom({ energyRp: 12, gridRp: 10.94, pvRefPriceRp: 10.266, pvExportKwh: 1000 });
+  const strMajor = computeSwissStrom({ energyRp: '12.00', gridRp: '10.94', pvRefPriceRp: '10.266', pvExportKwh: '1000' });
   assert.equal(numMajor.ok, true);
   assert.equal(numMajor.netAnnualBillRappen, strMajor.netAnnualBillRappen);
   assert.equal(numMajor.pvCreditAnnualRappen, 10266);
@@ -161,12 +186,12 @@ test('strict parsers (incl. 3-decimal BFE price) & sign-after-rounding fmtChf', 
 
 test('LAW_META statutory metadata and reviewDue boundary', () => {
   assert.equal(LAW_META.region, 'CH');
-  assert.equal(LAW_META.taxYear, 2026);
-  assert.equal(LAW_META.effectiveFrom, '2026-01-01');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
+  assert.equal(LAW_META.taxYear, 2027);
+  assert.equal(LAW_META.effectiveFrom, '2027-01-01');
+  assert.equal(LAW_META.reviewDue, '2028-01-01');
   assert.equal(LAW_META.officialUrl, 'https://www.strompreis.elcom.admin.ch/');
 
-  const dueDay = new Date('2027-01-01T00:00:00');
+  const dueDay = new Date('2028-01-01T00:00:00');
   assert.equal(isLawReviewDue(new Date(+dueDay - 1)), false);
   assert.equal(isLawReviewDue(dueDay), true);
   assert.equal(isLawReviewDue(new Date(+dueDay + 86400000)), true);

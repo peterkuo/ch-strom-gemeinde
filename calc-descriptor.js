@@ -14,22 +14,22 @@
   "LAW_META": {
     "region": "CH",
     "jurisdiction": "CH-National",
-    "taxYear": 2026,
-    "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "taxYear": 2027,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
     "authority": "Eidgenössische Elektrizitätskommission (ElCom) · Bundesamt für Energie (BFE) · Swissgrid",
     "officialUrl": "https://www.strompreis.elcom.admin.ch/",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Zurich",
     "sources": [
-      "ElCom Medienmitteilung vom 09.09.2025 & Tarifdeklaration 2026 (strompreis.elcom.admin.ch): Schweizer Median Haushalt H4 (4'500 kWh/Jahr) Gesamttarif 27.7 Rp./kWh exkl. MwSt; Einzelmediane 2026: Energie 12.11 Rp./kWh, Netznutzung 10.75 Rp./kWh (inkl. 0.41 Rp./kWh Swissgrid Stromreserve, SDL & 0.05 Rp./kWh solidarisierte Kosten), separater Messtarif 74.40 CHF/Jahr (~1.65 Rp./kWh), Abgaben an Gemeinwesen ~1.00 Rp./kWh; offizielle ElCom-Profile: H2 = 2'500 kWh, H4 = 4'500 kWh, H8 = 7'500 kWh, H7 = 13'000 kWh",
-      "Bundesgesetz über die Energie (Art. 35 EnG, Pronovo): Bundes-Netzzuschlag 2.30 Rp./kWh (gesetzliches Maximum, unverändert 2026) — wird zusätzlich zu Energie, Netznutzung (inkl. 0.41 Rp./kWh Stromreserve WResV), Gemeindeabgaben und Messtarif erhoben",
-      "Mehrwertsteuergesetz (MWSTG, seit 01.01.2024): Normalsatz 8.1 % MwSt auf das Zwischentotal exkl. MwSt (exakte Rappenrechnung auf Bank-/QR-Rechnungen)",
-      "Energiegesetz (Art. 15 Abs. 1bis EnG) & Energieverordnung (Art. 12 Abs. 1bis EnV, Mantelerlass ab 01.01.2026, bfe.admin.ch & ElCom FAQ 2026 §1.6): Rückliefervergütung nach vierteljährlich gemitteltem BFE-Referenz-Marktpreis (3 Dezimalstellen in Rp./kWh, z. B. Q1 2026: 10.266 Rp., Q2 2026: 3.896 Rp.) mit gesetzlicher Minimalvergütung: < 30 kW = 6.00 Rp./kWh; 30–<150 kW ohne Eigenverbrauch (Volleinspeiser) = 6.20 Rp./kWh; 30–<150 kW mit Eigenverbrauch = 180 / P Rp./kWh; ≥ 150 kW = keine Minimalvergütung"
+      "ElCom Medienmitteilung vom 08.09.2026 «Leicht sinkende Strompreise 2027» & Tarifdeklaration (strompreis.elcom.admin.ch): Schweizer Median Haushalt H4 (4'500 kWh/Jahr) Gesamttarif 2027: 26.5 Rp./kWh exkl. MwSt (~CHF 1'194/Jahr); Einzelmediane 2027: Energie 11.35 Rp./kWh, Netznutzung 10.94 Rp./kWh (inkl. Swissgrid 2027: 0.17 Rp./kWh Stromreserve, 0.19 Rp./kWh SDL & 0.19 Rp./kWh solidarisierte Kosten = 0.55 Rp./kWh), separater Messtarif 78.48 CHF/Jahr (~1.74 Rp./kWh), Abgaben an Gemeinwesen 1.00 Rp./kWh (Historischer Stand 2026 getrennt in ch-elcom-2026 erhalten: Energie 12.11, Netz 10.75 inkl. 0.41 Reserve, Messtarif 74.40 CHF/Jahr)",
+      "Bundesgesetz über die Energie (Art. 35 EnG, Pronovo): Bundes-Netzzuschlag 2.30 Rp./kWh (gesetzliches Maximum, unverändert 2026–2027) — wird zusätzlich zu Energie, Netznutzung, Gemeindeabgaben und Messtarif erhoben",
+      "Mehrwertsteuergesetz (MWSTG, ESTV, unverändert 2024–2027): Normalsatz 8.1 % MwSt auf das Zwischentotal exkl. MwSt (exakte Rappenrechnung auf Bank-/QR-Rechnungen)",
+      "Energiegesetz (Art. 15 Abs. 1bis EnG) & Energieverordnung (EnV Art. 12 Abs. 1bis [2026] / Art. 12a [ab 01.01.2027], bfe.admin.ch & ElCom FAQ): Ab 01.01.2027 gilt bei Smart Metern der viertelstündliche Day-Ahead-Spotmarktpreis (Übergangsfrist ohne Smart Meter: quartalsweiser Referenz-Marktpreis); gesetzliche Minimalvergütung als Quartals-Differenzprämie auf Basis BFE-Referenz-Marktpreis (Q4 2026 Publikation gemäss BFE am 15.01.2027 ausstehend): < 30 kW = 6.00 Rp./kWh; 30–<150 kW Volleinspeiser = 6.20 Rp./kWh; 30–<150 kW mit Eigenverbrauch = 180 / P Rp./kWh; ≥ 150 kW = keine Minimalvergütung"
     ],
     "exclusions": [
-      "Simuliert die 4-Komponenten-Struktur der Schweizer Grundversorgung (ElCom 2026: Netznutzung enthält bereits 0.41 Rp./kWh Stromreserve, SDL & solidarisierte Kosten) zuzüglich separatem Messtarif, 2.30 Rp./kWh Bundes-Netzzuschlag, 8.1 % MwSt und einer vereinfachten Jahresschätzung der 2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis; die gesetzliche Minimalvergütung greift real quartalsweise). Anlagen 30–<150 kW mit Eigenverbrauch (pro-rata 180 / P Rp./kWh), HT/NT-Zeitfenster, Leistungstarife und HKN-Vergütungen werden nicht separat modelliert; private PV-Gutschriften werden ohne MwSt ausgewiesen"
+      "Simuliert die 4-Komponenten-Struktur der Schweizer Grundversorgung (ElCom 2027: Netznutzung enthält bereits 0.17 Rp./kWh Stromreserve, 0.19 Rp./kWh SDL & 0.19 Rp./kWh solidarisierte Kosten; historisches Regelwerk 2026 separat hinterlegt) zuzüglich separatem Messtarif, 2.30 Rp./kWh Bundes-Netzzuschlag, 8.1 % MwSt und einer vereinfachten Jahresschätzung der PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12a). Viertelstündliche Spotmarktprofile ab 2027, quartalsweise Differenzabrechnung, Anlagen 30–<150 kW mit Eigenverbrauch (180 / P Rp./kWh), HT/NT-Zeitfenster, Leistungstarife und HKN-Vergütungen werden nicht separat modelliert; private PV-Gutschriften werden ohne MwSt ausgewiesen; BFE Q4-2026-Referenzpreis erscheint am 15.01.2027"
     ],
     "assumptions": [
       "Alle Geldbeträge werden exakt in Schweizer Rappen (CHF 0.01, BigInt, HALF_UP) berechnet — entsprechend Schweizer QR-/Bankrechnungen (keine 5-Rappen-Barrung); der BFE-Referenz-Marktpreis unterstützt 3 Dezimalstellen (0.001 Rp./kWh); 8.1 % MwSt wird auf das Zwischentotal exkl. MwSt berechnet (× 81 / 1000)"
@@ -41,6 +41,12 @@
       "from": "2026-01-01",
       "toExclusive": "2027-01-01",
       "paramsRef": "ch2026"
+    },
+    {
+      "id": "ch-elcom-2027",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "ch2027"
     }
   ],
   "format": {
@@ -68,7 +74,7 @@
       "scale": 2,
       "min": "0",
       "max": "8000",
-      "default": "12.11",
+      "default": "11.35",
       "allowGrouping": false,
       "privacy": "private",
       "required": true
@@ -79,7 +85,7 @@
       "scale": 2,
       "min": "0",
       "max": "5000",
-      "default": "10.75",
+      "default": "10.94",
       "allowGrouping": false,
       "privacy": "private",
       "required": true
@@ -100,7 +106,7 @@
       "type": "money",
       "min": "0",
       "max": "200000",
-      "default": "74.40",
+      "default": "78.48",
       "allowGrouping": false,
       "privacy": "private",
       "required": true
@@ -145,10 +151,10 @@
       "kind": "synthetic",
       "values": {
         "annualKwh": "2500",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "0",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -159,10 +165,10 @@
       "kind": "synthetic",
       "values": {
         "annualKwh": "4500",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "0",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -173,10 +179,10 @@
       "kind": "synthetic",
       "values": {
         "annualKwh": "7500",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "2500",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -187,10 +193,10 @@
       "kind": "synthetic",
       "values": {
         "annualKwh": "13000",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "4500",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -208,6 +214,31 @@
       "maxPvRefPriceMRp": "40000",
       "netzzuschlagCRp": "230",
       "stromreserveInfoCRp": "41",
+      "vatRatePermille": "81",
+      "pvTierTable": {
+        "lt30": {
+          "floorMRp": "6000"
+        },
+        "full30to150": {
+          "floorMRp": "6200"
+        },
+        "ge150": {
+          "floorMRp": "0"
+        }
+      }
+    },
+    "ch2027": {
+      "maxAnnualKwh": "100000",
+      "maxEnergyCRp": "8000",
+      "maxGridCRp": "5000",
+      "maxAbgabenCRp": "2000",
+      "maxMeterFeeRappen": "200000",
+      "maxPvExportKwh": "100000",
+      "maxPvRefPriceMRp": "40000",
+      "netzzuschlagCRp": "230",
+      "stromreserveInfoCRp": "17",
+      "sdlInfoCRp": "19",
+      "solidarizedInfoCRp": "19",
       "vatRatePermille": "81",
       "pvTierTable": {
         "lt30": {
@@ -839,7 +870,12 @@
       "CH-STROM-13-HIGH-MUNICIPAL-TARIFF",
       "CH-STROM-14-LOW-HYDRO-CANTON",
       "CH-STROM-15-MAX-BOUNDARY-100000KWH",
-      "CH-STROM-16-TRUE-HALF-UP-MIDPOINTS"
+      "CH-STROM-16-TRUE-HALF-UP-MIDPOINTS",
+      "CH-STROM-17-2027-DEFAULT-H4-4500KWH-MEDIAN",
+      "CH-STROM-18-2027-H2-2500KWH-APT",
+      "CH-STROM-19-2027-H8-7500KWH-PV-FLOOR",
+      "CH-STROM-20-2027-H7-13000KWH-PV-4500",
+      "CH-STROM-21-2027-ZERO-KWH-METER-ONLY"
     ]
   },
   "acceptance": {

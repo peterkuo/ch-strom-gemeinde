@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung Rechner (CH 2026): ElCom 4-Komponenten-Tarif (Energie, Netznutzung inkl. 0.41 Rp. Stromreserve, Gemeinde-Abgaben, Netzzuschlag 2.30 Rp., Messtarif), 8.1 % MwSt &amp; 2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis) 100 % lokal berechnen.">
+  <meta name="description" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung Rechner (CH 2027): ElCom 4-Komponenten-Tarif (Energie, Netznutzung inkl. Swissgrid-Abgaben, Gemeinde-Abgaben, Netzzuschlag 2.30 Rp., Messtarif), 8.1 % MwSt &amp; PV-Minimalvergütung (EnG Art. 15 / EnV Art. 12a) 100 % lokal berechnen.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung (CH 2026)">
-  <meta property="og:description" content="ElCom 2026 Schweizer Strompreis-Simulator mit 8.1 % MwSt, Netzzuschlag 2.30 Rp./kWh und der 2026er Solar-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis).">
+  <meta property="og:title" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung (CH 2027)">
+  <meta property="og:description" content="ElCom 2027 Schweizer Strompreis-Simulator mit Messtarif, 8.1 % MwSt, Netzzuschlag 2.30 Rp./kWh und PV-Minimalvergütung (EnG Art. 15 / EnV Art. 12a).">
   <title>Stromtarif &amp; Solar CH</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -33,7 +33,7 @@
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
           <strong id="appTitle" data-text="appTitle">Stromtarif &amp; Solar CH</strong>
-          <span class="region-pill" dir="ltr" data-text="regionBadge">CH · 2026</span>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">CH · 2027</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -49,7 +49,7 @@
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">ElCom- &amp; EnG-Stand 2026 (gültig ab 01.01.2026: Netzzuschlag 2.30 Rp., Netz inkl. 0.41 Rp. Stromreserve, 8.1 % MwSt, PV-Minimalvergütung ab 6.00 Rp./kWh). Ab 2027 bitte neue Tarife auf strompreis.elcom.admin.ch &amp; bfe.admin.ch prüfen.</span>
+      <span data-text="lawReviewText">ElCom- &amp; EnG-Stand 2027 (gültig ab 01.01.2027: Netzzuschlag 2.30 Rp., Netz inkl. 0.17 Rp. Stromreserve / 0.19 SDL / 0.19 solid., Messtarif CHF 78.48/Jahr, 8.1 % MwSt, PV-Minimalvergütung EnV Art. 12a ab 6.00 Rp./kWh; historischer Stand 2026 separat hinterlegt). Ab 2028 bitte neue Tarife auf strompreis.elcom.admin.ch &amp; bfe.admin.ch prüfen.</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -67,29 +67,29 @@
         <section class="card hero-card" aria-live="polite">
           <div class="hero-head">
             <span class="label" data-text="heroLabel">Jährliche Netto-Stromrechnung (inkl. 8.1 % MwSt − PV)</span>
-            <span id="statusPill" class="status-pill" data-status="ok">Effektiv 30.07 Rp./kWh inkl. MwSt</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Effektiv 29.55 Rp./kWh inkl. MwSt</span>
           </div>
 
           <div class="hero-metric">
-            <output id="netAnnualBillOut" dir="ltr">CHF 1'352.98 / Jahr</output>
-            <span id="netMonthlyBillOut" class="sub-metric num" dir="ltr">CHF 112.75 / Mt.</span>
+            <output id="netAnnualBillOut" dir="ltr">CHF 1'329.66 / Jahr</output>
+            <span id="netMonthlyBillOut" class="sub-metric num" dir="ltr">CHF 110.81 / Mt.</span>
           </div>
 
           <div class="compare-bars" aria-hidden="true">
             <div class="bar-row">
               <span class="bar-label" data-text="barEnergyLabel">Energie (netto)</span>
-              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:98%"></span></div>
-              <strong id="barEnergyVal" class="bar-val num" dir="ltr">CHF 544.95</strong>
+              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:89%"></span></div>
+              <strong id="barEnergyVal" class="bar-val num" dir="ltr">CHF 510.75</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barGridLabel">Netz &amp; Mess.</span>
               <div class="bar-track"><span id="barGridFill" class="bar-fill bar-grid" style="width:100%"></span></div>
-              <strong id="barGridVal" class="bar-val num" dir="ltr">CHF 558.15</strong>
+              <strong id="barGridVal" class="bar-val num" dir="ltr">CHF 570.78</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barLeviesVatLabel">Abgaben &amp; MwSt</span>
-              <div class="bar-track"><span id="barLeviesVatFill" class="bar-fill bar-levies" style="width:45%"></span></div>
-              <strong id="barLeviesVatVal" class="bar-val num" dir="ltr">CHF 249.88</strong>
+              <div class="bar-track"><span id="barLeviesVatFill" class="bar-fill bar-levies" style="width:43%"></span></div>
+              <strong id="barLeviesVatVal" class="bar-val num" dir="ltr">CHF 248.13</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barPvCreditLabel">PV-Gutschrift</span>
@@ -101,13 +101,13 @@
           <div class="hero-foot-grid">
             <div class="foot-cell">
               <span class="muted" data-text="kpiEffUnitLabel">Effektiver Preis (Brutto)</span>
-              <strong id="effGrossUnitOut" class="num" dir="ltr">30.07 Rp./kWh</strong>
-              <small id="effNetUnitSub" class="cell-sub num" dir="ltr">27.81 Rp./kWh exkl. MwSt</small>
+              <strong id="effGrossUnitOut" class="num" dir="ltr">29.55 Rp./kWh</strong>
+              <small id="effNetUnitSub" class="cell-sub num" dir="ltr">27.33 Rp./kWh exkl. MwSt</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiGrossBillLabel">Brutto-Bezug (inkl. MwSt)</span>
-              <strong id="grossBillOut" class="num" dir="ltr">CHF 1'352.98</strong>
-              <small id="vatSub" class="cell-sub num" dir="ltr">davon 8.1 % MwSt: CHF 101.38</small>
+              <strong id="grossBillOut" class="num" dir="ltr">CHF 1'329.66</strong>
+              <small id="vatSub" class="cell-sub num" dir="ltr">davon 8.1 % MwSt: CHF 99.63</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiPvCreditLabel">PV-Rücklieferung / Jahr</span>
@@ -117,7 +117,7 @@
             <div class="foot-cell">
               <span class="muted" data-text="kpiFedLeviesLabel">Netzzuschlag (Bund)</span>
               <strong id="federalLeviesOut" class="num" dir="ltr">2.30 Rp./kWh</strong>
-              <small class="cell-sub num" data-text="kpiFedLeviesSub">Art. 35 EnG (Netz inkl. 0.41 Reserve)</small>
+              <small class="cell-sub num" data-text="kpiFedLeviesSub">Art. 35 EnG (Netz inkl. 0.55 Swissgrid)</small>
             </div>
           </div>
 
@@ -125,10 +125,10 @@
         </section>
 
         <section class="card actions-card">
-          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2026 · 8.1 % MwSt · EnG Art. 15 Abs. 1bis</p>
+          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2027 · 8.1 % MwSt · EnG Art. 15 / EnV Art. 12a</p>
           <div class="trace-meta" dir="ltr">
             <span data-text="traceLabel">Aktives Regelwerk:</span>
-            <code id="traceRuleVal">ch-elcom-2026 · 2026-12-30</code>
+            <code id="traceRuleVal">ch-elcom-2027 · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -165,7 +165,7 @@
       <div class="controls-col">
         <section class="card controls-card">
           <div class="field preset-field">
-            <span class="label" data-text="presetLabel">ElCom-Haushaltsprofile (CH 2026 · PV-Werte als Beispiel)</span>
+            <span class="label" data-text="presetLabel">ElCom-Haushaltsprofile (CH 2027 · PV-Werte als Beispiel)</span>
             <div class="preset-grid" role="group">
               <button id="presetH2Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetH2">H2 · 2'500</button>
               <button id="presetH4Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetH4">H4 · 4'500</button>
@@ -175,8 +175,8 @@
           </div>
 
           <div class="statutory-box">
-            <strong data-text="statutoryBoxTitle">2026: Netzzuschlag 2.30 Rp. (Netz inkl. 0.41 Rp. Stromreserve) · 8.1 % MwSt</strong>
-            <small data-text="statutoryBoxDetail">ElCom-H4-Median 2026: 27.7 Rp. exkl. MwSt · EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis PV-Min. (quartalsweise; 30–&lt;150 kW mit Eigenverbrauch = 180 ÷ kW Rp.).</small>
+            <strong data-text="statutoryBoxTitle">2027: Netzzuschlag 2.30 Rp. (Netz inkl. 0.17 Reserve, 0.19 SDL, 0.19 solid.) · 8.1 % MwSt</strong>
+            <small data-text="statutoryBoxDetail">ElCom-H4-Median 2027: 26.5 Rp. exkl. MwSt (Messtarif CHF 78.48/Jahr) · EnG Art. 15 / EnV Art. 12a PV-Min. (ab 2027 Viertelstunden-Spot + Quartals-Differenz; BFE Q4 2026 erscheint 15.01.2027).</small>
           </div>
 
           <div class="num-grid">
@@ -193,7 +193,7 @@
               <label for="meterFeeInput" class="label" data-text="meterFeeLabel">Messtarif Netto (CHF/Jahr)</label>
               <div class="stepper">
                 <button id="meterDown" type="button" aria-label="-10 CHF">−10</button>
-                <input size="1" id="meterFeeInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="2000.00" value="74.40" dir="ltr">
+                <input size="1" id="meterFeeInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="2000.00" value="78.48" dir="ltr">
                 <button id="meterUp" type="button" aria-label="+10 CHF">+10</button>
               </div>
             </div>
@@ -204,7 +204,7 @@
               <label for="energyRpInput" class="label" data-text="energyRpLabel">Energie (Rp./kWh)</label>
               <div class="stepper stepper-compact">
                 <button id="energyDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
-                <input size="1" id="energyRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="80.00" value="12.11" dir="ltr">
+                <input size="1" id="energyRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="80.00" value="11.35" dir="ltr">
                 <button id="energyUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
               </div>
             </div>
@@ -213,7 +213,7 @@
               <label for="gridRpInput" class="label" data-text="gridRpLabel">Netz (inkl. Reserve)</label>
               <div class="stepper stepper-compact">
                 <button id="gridDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
-                <input size="1" id="gridRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="50.00" value="10.75" dir="ltr">
+                <input size="1" id="gridRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="50.00" value="10.94" dir="ltr">
                 <button id="gridUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
               </div>
             </div>
@@ -249,7 +249,7 @@
           </div>
 
           <div class="field">
-            <span class="label" data-text="pvTierLabel">PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis · Jahresschätzung)</span>
+            <span class="label" data-text="pvTierLabel">PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12a · Jahresschätzung)</span>
             <div class="seg-row-3" role="group">
               <button type="button" class="seg-btn" data-pv-tier="lt30" aria-pressed="true" data-text="tierLt30">&lt; 30 kW · min. 6.00 Rp.</button>
               <button type="button" class="seg-btn" data-pv-tier="full30to150" aria-pressed="false" data-text="tierFull30to150">30–&lt;150 kW voll · 6.20</button>
@@ -278,12 +278,12 @@
     </button>
 
     <section class="help-section">
-      <h3 data-text="rulesHeading">ElCom-Strompreise 2026, Netzzuschlag &amp; 8.1 % MwSt</h3>
+      <h3 data-text="rulesHeading">ElCom-Strompreise 2027 (vs. 2026), Netzzuschlag &amp; 8.1 % MwSt</h3>
       <p data-text="rulesBody"></p>
     </section>
 
     <section class="help-section">
-      <h3 data-text="scopeHeading">2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis)</h3>
+      <h3 data-text="scopeHeading">PV-Vergütung 2027 (Viertelstunden-Spot &amp; EnV Art. 12a Minimalvergütung)</h3>
       <p data-text="scopeBody"></p>
     </section>
 

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung Rechner (CH 2026): ElCom 4-Komponenten-Tarif (Energie, Netznutzung inkl. 0.41 Rp. Stromreserve, Gemeinde-Abgaben, Netzzuschlag 2.30 Rp., Messtarif), 8.1 % MwSt &amp; 2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis) 100 % lokal berechnen.">
+  <meta name="description" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung Rechner (CH 2027): ElCom 4-Komponenten-Tarif (Energie, Netznutzung inkl. Swissgrid-Abgaben, Gemeinde-Abgaben, Netzzuschlag 2.30 Rp., Messtarif), 8.1 % MwSt &amp; PV-Minimalvergütung (EnG Art. 15 / EnV Art. 12a) 100 % lokal berechnen.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung (CH 2026)">
-  <meta property="og:description" content="ElCom 2026 Schweizer Strompreis-Simulator mit 8.1 % MwSt, Netzzuschlag 2.30 Rp./kWh und der 2026er Solar-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis).">
+  <meta property="og:title" content="Schweizer Gemeinde-Stromtarif &amp; Solar-Rücklieferung (CH 2027)">
+  <meta property="og:description" content="ElCom 2027 Schweizer Strompreis-Simulator mit Messtarif, 8.1 % MwSt, Netzzuschlag 2.30 Rp./kWh und PV-Minimalvergütung (EnG Art. 15 / EnV Art. 12a).">
   <title>Stromtarif &amp; Solar CH</title>
   <meta name="robots" content="noindex">
   <style>
@@ -813,7 +813,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
           <strong id="appTitle" data-text="appTitle">Stromtarif &amp; Solar CH</strong>
-          <span class="region-pill" dir="ltr" data-text="regionBadge">CH · 2026</span>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">CH · 2027</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -829,7 +829,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">ElCom- &amp; EnG-Stand 2026 (gültig ab 01.01.2026: Netzzuschlag 2.30 Rp., Netz inkl. 0.41 Rp. Stromreserve, 8.1 % MwSt, PV-Minimalvergütung ab 6.00 Rp./kWh). Ab 2027 bitte neue Tarife auf strompreis.elcom.admin.ch &amp; bfe.admin.ch prüfen.</span>
+      <span data-text="lawReviewText">ElCom- &amp; EnG-Stand 2027 (gültig ab 01.01.2027: Netzzuschlag 2.30 Rp., Netz inkl. 0.17 Rp. Stromreserve / 0.19 SDL / 0.19 solid., Messtarif CHF 78.48/Jahr, 8.1 % MwSt, PV-Minimalvergütung EnV Art. 12a ab 6.00 Rp./kWh; historischer Stand 2026 separat hinterlegt). Ab 2028 bitte neue Tarife auf strompreis.elcom.admin.ch &amp; bfe.admin.ch prüfen.</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -847,29 +847,29 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <section class="card hero-card" aria-live="polite">
           <div class="hero-head">
             <span class="label" data-text="heroLabel">Jährliche Netto-Stromrechnung (inkl. 8.1 % MwSt − PV)</span>
-            <span id="statusPill" class="status-pill" data-status="ok">Effektiv 30.07 Rp./kWh inkl. MwSt</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Effektiv 29.55 Rp./kWh inkl. MwSt</span>
           </div>
 
           <div class="hero-metric">
-            <output id="netAnnualBillOut" dir="ltr">CHF 1'352.98 / Jahr</output>
-            <span id="netMonthlyBillOut" class="sub-metric num" dir="ltr">CHF 112.75 / Mt.</span>
+            <output id="netAnnualBillOut" dir="ltr">CHF 1'329.66 / Jahr</output>
+            <span id="netMonthlyBillOut" class="sub-metric num" dir="ltr">CHF 110.81 / Mt.</span>
           </div>
 
           <div class="compare-bars" aria-hidden="true">
             <div class="bar-row">
               <span class="bar-label" data-text="barEnergyLabel">Energie (netto)</span>
-              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:98%"></span></div>
-              <strong id="barEnergyVal" class="bar-val num" dir="ltr">CHF 544.95</strong>
+              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:89%"></span></div>
+              <strong id="barEnergyVal" class="bar-val num" dir="ltr">CHF 510.75</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barGridLabel">Netz &amp; Mess.</span>
               <div class="bar-track"><span id="barGridFill" class="bar-fill bar-grid" style="width:100%"></span></div>
-              <strong id="barGridVal" class="bar-val num" dir="ltr">CHF 558.15</strong>
+              <strong id="barGridVal" class="bar-val num" dir="ltr">CHF 570.78</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barLeviesVatLabel">Abgaben &amp; MwSt</span>
-              <div class="bar-track"><span id="barLeviesVatFill" class="bar-fill bar-levies" style="width:45%"></span></div>
-              <strong id="barLeviesVatVal" class="bar-val num" dir="ltr">CHF 249.88</strong>
+              <div class="bar-track"><span id="barLeviesVatFill" class="bar-fill bar-levies" style="width:43%"></span></div>
+              <strong id="barLeviesVatVal" class="bar-val num" dir="ltr">CHF 248.13</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barPvCreditLabel">PV-Gutschrift</span>
@@ -881,13 +881,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
           <div class="hero-foot-grid">
             <div class="foot-cell">
               <span class="muted" data-text="kpiEffUnitLabel">Effektiver Preis (Brutto)</span>
-              <strong id="effGrossUnitOut" class="num" dir="ltr">30.07 Rp./kWh</strong>
-              <small id="effNetUnitSub" class="cell-sub num" dir="ltr">27.81 Rp./kWh exkl. MwSt</small>
+              <strong id="effGrossUnitOut" class="num" dir="ltr">29.55 Rp./kWh</strong>
+              <small id="effNetUnitSub" class="cell-sub num" dir="ltr">27.33 Rp./kWh exkl. MwSt</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiGrossBillLabel">Brutto-Bezug (inkl. MwSt)</span>
-              <strong id="grossBillOut" class="num" dir="ltr">CHF 1'352.98</strong>
-              <small id="vatSub" class="cell-sub num" dir="ltr">davon 8.1 % MwSt: CHF 101.38</small>
+              <strong id="grossBillOut" class="num" dir="ltr">CHF 1'329.66</strong>
+              <small id="vatSub" class="cell-sub num" dir="ltr">davon 8.1 % MwSt: CHF 99.63</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiPvCreditLabel">PV-Rücklieferung / Jahr</span>
@@ -897,7 +897,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
             <div class="foot-cell">
               <span class="muted" data-text="kpiFedLeviesLabel">Netzzuschlag (Bund)</span>
               <strong id="federalLeviesOut" class="num" dir="ltr">2.30 Rp./kWh</strong>
-              <small class="cell-sub num" data-text="kpiFedLeviesSub">Art. 35 EnG (Netz inkl. 0.41 Reserve)</small>
+              <small class="cell-sub num" data-text="kpiFedLeviesSub">Art. 35 EnG (Netz inkl. 0.55 Swissgrid)</small>
             </div>
           </div>
 
@@ -905,10 +905,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         </section>
 
         <section class="card actions-card">
-          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2026 · 8.1 % MwSt · EnG Art. 15 Abs. 1bis</p>
+          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2027 · 8.1 % MwSt · EnG Art. 15 / EnV Art. 12a</p>
           <div class="trace-meta" dir="ltr">
             <span data-text="traceLabel">Aktives Regelwerk:</span>
-            <code id="traceRuleVal">ch-elcom-2026 · 2026-12-30</code>
+            <code id="traceRuleVal">ch-elcom-2027 · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -945,7 +945,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
       <div class="controls-col">
         <section class="card controls-card">
           <div class="field preset-field">
-            <span class="label" data-text="presetLabel">ElCom-Haushaltsprofile (CH 2026 · PV-Werte als Beispiel)</span>
+            <span class="label" data-text="presetLabel">ElCom-Haushaltsprofile (CH 2027 · PV-Werte als Beispiel)</span>
             <div class="preset-grid" role="group">
               <button id="presetH2Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetH2">H2 · 2'500</button>
               <button id="presetH4Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetH4">H4 · 4'500</button>
@@ -955,8 +955,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
           </div>
 
           <div class="statutory-box">
-            <strong data-text="statutoryBoxTitle">2026: Netzzuschlag 2.30 Rp. (Netz inkl. 0.41 Rp. Stromreserve) · 8.1 % MwSt</strong>
-            <small data-text="statutoryBoxDetail">ElCom-H4-Median 2026: 27.7 Rp. exkl. MwSt · EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis PV-Min. (quartalsweise; 30–&lt;150 kW mit Eigenverbrauch = 180 ÷ kW Rp.).</small>
+            <strong data-text="statutoryBoxTitle">2027: Netzzuschlag 2.30 Rp. (Netz inkl. 0.17 Reserve, 0.19 SDL, 0.19 solid.) · 8.1 % MwSt</strong>
+            <small data-text="statutoryBoxDetail">ElCom-H4-Median 2027: 26.5 Rp. exkl. MwSt (Messtarif CHF 78.48/Jahr) · EnG Art. 15 / EnV Art. 12a PV-Min. (ab 2027 Viertelstunden-Spot + Quartals-Differenz; BFE Q4 2026 erscheint 15.01.2027).</small>
           </div>
 
           <div class="num-grid">
@@ -973,7 +973,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
               <label for="meterFeeInput" class="label" data-text="meterFeeLabel">Messtarif Netto (CHF/Jahr)</label>
               <div class="stepper">
                 <button id="meterDown" type="button" aria-label="-10 CHF">−10</button>
-                <input size="1" id="meterFeeInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="2000.00" value="74.40" dir="ltr">
+                <input size="1" id="meterFeeInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="2000.00" value="78.48" dir="ltr">
                 <button id="meterUp" type="button" aria-label="+10 CHF">+10</button>
               </div>
             </div>
@@ -984,7 +984,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
               <label for="energyRpInput" class="label" data-text="energyRpLabel">Energie (Rp./kWh)</label>
               <div class="stepper stepper-compact">
                 <button id="energyDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
-                <input size="1" id="energyRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="80.00" value="12.11" dir="ltr">
+                <input size="1" id="energyRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="80.00" value="11.35" dir="ltr">
                 <button id="energyUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
               </div>
             </div>
@@ -993,7 +993,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
               <label for="gridRpInput" class="label" data-text="gridRpLabel">Netz (inkl. Reserve)</label>
               <div class="stepper stepper-compact">
                 <button id="gridDown" type="button" aria-label="-0.50 Rp." data-text="stepHalfDown">−0.5</button>
-                <input size="1" id="gridRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="50.00" value="10.75" dir="ltr">
+                <input size="1" id="gridRpInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="50.00" value="10.94" dir="ltr">
                 <button id="gridUp" type="button" aria-label="+0.50 Rp." data-text="stepHalfUp">+0.5</button>
               </div>
             </div>
@@ -1029,7 +1029,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
           </div>
 
           <div class="field">
-            <span class="label" data-text="pvTierLabel">PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis · Jahresschätzung)</span>
+            <span class="label" data-text="pvTierLabel">PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12a · Jahresschätzung)</span>
             <div class="seg-row-3" role="group">
               <button type="button" class="seg-btn" data-pv-tier="lt30" aria-pressed="true" data-text="tierLt30">&lt; 30 kW · min. 6.00 Rp.</button>
               <button type="button" class="seg-btn" data-pv-tier="full30to150" aria-pressed="false" data-text="tierFull30to150">30–&lt;150 kW voll · 6.20</button>
@@ -1058,12 +1058,12 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     </button>
 
     <section class="help-section">
-      <h3 data-text="rulesHeading">ElCom-Strompreise 2026, Netzzuschlag &amp; 8.1 % MwSt</h3>
+      <h3 data-text="rulesHeading">ElCom-Strompreise 2027 (vs. 2026), Netzzuschlag &amp; 8.1 % MwSt</h3>
       <p data-text="rulesBody"></p>
     </section>
 
     <section class="help-section">
-      <h3 data-text="scopeHeading">2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis)</h3>
+      <h3 data-text="scopeHeading">PV-Vergütung 2027 (Viertelstunden-Spot &amp; EnV Art. 12a Minimalvergütung)</h3>
       <p data-text="scopeBody"></p>
     </section>
 
@@ -1109,7 +1109,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undo">Rückgängig</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1118,8 +1118,8 @@ const messages = {
   "de": {
     "name": "Deutsch (CH)",
     "appTitle": "Stromtarif & Solar CH",
-    "regionBadge": "CH · 2026",
-    "lawReviewText": "ElCom- & EnG-Stand 2026 (gültig ab 01.01.2026: Netzzuschlag 2.30 Rp., Netz inkl. 0.41 Rp. Stromreserve, 8.1 % MwSt, PV-Minimalvergütung ab 6.00 Rp./kWh). Ab 2027 bitte neue Tarife auf strompreis.elcom.admin.ch & bfe.admin.ch prüfen.",
+    "regionBadge": "CH · 2027",
+    "lawReviewText": "ElCom- & EnG-Stand 2027 (gültig ab 01.01.2027: Netzzuschlag 2.30 Rp., Netz inkl. 0.17 Rp. Stromreserve / 0.19 SDL / 0.19 solid., Messtarif CHF 78.48/Jahr, 8.1 % MwSt, PV-Minimalvergütung EnV Art. 12a ab 6.00 Rp./kWh; historischer Stand 2026 separat hinterlegt). Ab 2028 bitte neue Tarife auf strompreis.elcom.admin.ch & bfe.admin.ch prüfen.",
     "language": "Sprache",
     "auto": "Automatisch",
     "help": "Hilfe & Einstellungen",
@@ -1140,7 +1140,7 @@ const messages = {
     "orphanLockConfirmBtn": "Andere Tabs geschlossen — entsperren",
     "mirrorSyncWarn": "In v2 gespeichert (v1-Kompatibilitätsspiegel eingeschränkt).",
     "errorRecovery": "Unerwarteter Fehler. Eingaben zurücksetzen oder Seite neu laden.",
-    "dateNotApplicableHint": "Das Prüfdatum liegt ausserhalb des hinterlegten Tarifjahres 2026.",
+    "dateNotApplicableHint": "Das Prüfdatum liegt ausserhalb der hinterlegten Tarifjahre 2026–2027.",
     "heroLabel": "Jährliche Netto-Stromrechnung (inkl. 8.1 % MwSt − PV)",
     "perMonthSuffix": " / Mt.",
     "perYearSuffix": " / Jahr",
@@ -1163,20 +1163,20 @@ const messages = {
     "kpiPvFloorSubFmt": "Min. {rate} aktiv (+{bonus})",
     "kpiPvMarketSubFmt": "Marktpreis {rate}",
     "kpiFedLeviesLabel": "Netzzuschlag (Bund)",
-    "kpiFedLeviesSub": "Art. 35 EnG (Netz inkl. 0.41 Reserve)",
+    "kpiFedLeviesSub": "Art. 35 EnG (Netz inkl. 0.55 Swissgrid)",
     "insightStandardFmt": "Bezug {kwh} kWh/Jahr kostet brutto {gross} ({effUnit} inkl. 8.1 % MwSt, davon {fed} Netzzuschlag). Ohne PV-Einspeisung entspricht das {monthly}/Mt.",
     "insightZeroKwhFmt": "Bei 0 kWh Bezug fällt nur der fixe Messtarif an: {gross}/Jahr ({monthly}/Mt. inkl. 8.1 % MwSt).",
-    "insightPvFloorFmt": "Ihre PV-Einspeisung ({pvKwh} kWh) profitiert von der 2026er Minimalvergütung ({pvRate}, +{bonus} Schutz, vereinfachte Jahresschätzung) → {pvCredit} Gutschrift. Netto-Rechnung: {netBill}/Jahr ({netMo}/Mt.).",
-    "insightPvMarketFmt": "Ihre PV-Einspeisung ({pvKwh} kWh) wird zum BFE-Referenzpreis ({pvRate}, Jahresschätzung) vergütet → {pvCredit} Gutschrift. Netto-Rechnung: {netBill}/Jahr ({netMo}/Mt.).",
+    "insightPvFloorFmt": "Ihre PV-Einspeisung ({pvKwh} kWh) profitiert von der gesetzlichen Minimalvergütung ({pvRate}, +{bonus} Schutz, vereinfachte Jahresschätzung nach EnV Art. 12a) → {pvCredit} Gutschrift. Netto-Rechnung: {netBill}/Jahr ({netMo}/Mt.).",
+    "insightPvMarketFmt": "Ihre PV-Einspeisung ({pvKwh} kWh) wird zum Referenzpreis ({pvRate}, vereinfachte Jahresschätzung) vergütet → {pvCredit} Gutschrift. Netto-Rechnung: {netBill}/Jahr ({netMo}/Mt.).",
     "insightSurplusFmt": "Ihre PV-Gutschrift ({pvCredit}) übersteigt die Brutto-Bezugskosten ({gross}) → Jahresguthaben von {surplus} ({netMo}/Mt.).",
     "insightExactZeroFmt": "Exakter Ausgleich (CHF 0.00): Brutto-Bezug ({gross}) und PV-Gutschrift ({pvCredit}) heben sich auf den Rappen genau auf.",
-    "presetLabel": "ElCom-Haushaltsprofile (CH 2026 · PV-Werte als Beispiel)",
+    "presetLabel": "ElCom-Haushaltsprofile (CH 2027 · PV-Werte als Beispiel)",
     "presetH2": "H2 · 2'500",
     "presetH4": "H4 · 4'500",
     "presetH8": "H8 · 7'500 + PV",
     "presetH7": "H7 · 13'000 + PV",
-    "statutoryBoxTitle": "2026: Netzzuschlag 2.30 Rp. (Netz inkl. 0.41 Rp. Stromreserve) · 8.1 % MwSt",
-    "statutoryBoxDetail": "ElCom-H4-Median 2026: 27.7 Rp. exkl. MwSt · EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis PV-Min. (quartalsweise; 30–<150 kW mit Eigenverbrauch = 180 ÷ kW Rp.).",
+    "statutoryBoxTitle": "2027: Netzzuschlag 2.30 Rp. (Netz inkl. 0.17 Reserve, 0.19 SDL, 0.19 solid.) · 8.1 % MwSt",
+    "statutoryBoxDetail": "ElCom-H4-Median 2027: 26.5 Rp. exkl. MwSt (Messtarif CHF 78.48/Jahr) · EnG Art. 15 / EnV Art. 12a PV-Min. (ab 2027 Viertelstunden-Spot + Quartals-Differenz; BFE Q4 2026 erscheint 15.01.2027).",
     "annualKwhLabel": "Jahresverbrauch (kWh)",
     "meterFeeLabel": "Messtarif Netto (CHF/Jahr)",
     "energyRpLabel": "Energie (Rp./kWh)",
@@ -1184,7 +1184,7 @@ const messages = {
     "abgabenRpLabel": "Abgaben (Rp.)",
     "pvExportKwhLabel": "PV-Einspeisung (kWh/Jahr)",
     "pvRefPriceLabel": "BFE-Referenzpreis (Rp./kWh)",
-    "pvTierLabel": "PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis · Jahresschätzung)",
+    "pvTierLabel": "PV-Klasse (EnG Art. 15 Abs. 1bis / EnV Art. 12a · Jahresschätzung)",
     "tierLt30": "< 30 kW · min. 6.00 Rp.",
     "tierFull30to150": "30–<150 kW voll · 6.20",
     "tierGe150": "≥ 150 kW · Marktpreis",
@@ -1196,7 +1196,7 @@ const messages = {
     "invalidRpFmt": "Gültigen Rp./kWh-Wert von {min} bis {max} eingeben (max. 2 Dezimalstellen).",
     "invalidRp3Fmt": "Gültigen BFE-Preis von {min} bis {max} Rp./kWh eingeben (max. 3 Dezimalstellen).",
     "invalidChfFmt": "Gültigen CHF-Betrag von {min} bis {max} eingeben (max. 2 Dezimalstellen).",
-    "formulaRuleBar": "Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2026 · 8.1 % MwSt · EnG Art. 15 Abs. 1bis",
+    "formulaRuleBar": "Exakte Rappen-Arithmetik (BigInt HALF_UP) · ElCom 2027 · 8.1 % MwSt · EnG Art. 15 / EnV Art. 12a",
     "traceLabel": "Aktives Regelwerk:",
     "shareIncludeScenarioLabel": "Meinen Verbrauch, Tarife & #-Link beim Teilen einbeziehen",
     "shareResultBtn": "Teilen",
@@ -1207,23 +1207,23 @@ const messages = {
     "printBtn": "Drucken",
     "printAria": "A4-Übersicht drucken",
     "reset": "Zurücksetzen",
-    "resetDone": "Auf ElCom-2026-Standardwerte (H4 · 4'500 kWh) zurückgesetzt.",
+    "resetDone": "Auf ElCom-2027-Standardwerte (H4 · 4'500 kWh) zurückgesetzt.",
     "shareSuccess": "Zusammenfassung bereit zum Teilen.",
     "copied": "Berechnung kopiert.",
     "copiedSuccess": "Berechnung & Link kopiert.",
     "copyFallback": "Automatisches Kopieren blockiert — bitte Text unten kopieren.",
     "copyManualHint": "Berechnung markieren und kopieren:",
-    "sharePublicText": "Schweizer Gemeinde-Stromtarif & Solar-Rücklieferung Rechner (CH 2026) — ElCom 4-Komponenten, 8.1 % MwSt & 2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis) 100 % lokal.",
-    "summaryTemplate": "CH Stromtarif 2026 ({kwh} kWh/Jahr): Energie {en} + Netz {gr} + Abgaben {ab} + Netzzuschlag {fed} + Messtarif {meter} = {net} exkl. MwSt + 8.1 % MwSt ({vat}) = {gross} brutto ({effUnit}) | PV-Einspeisung {pvKwh} kWh à {pvRate} = −{pvCredit} | Netto-Rechnung: {netBill}/Jahr ({netMo}/Mt.).",
-    "disclaimerShort": "Nur zur unverbindlichen lokalen Orientierung · Keine Energie- oder Rechtsberatung · ElCom 2026 (strompreis.elcom.admin.ch), Art. 35 & 15 Abs. 1bis EnG, Art. 12 Abs. 1bis EnV (Stand 01.01.2026).",
+    "sharePublicText": "Schweizer Gemeinde-Stromtarif & Solar-Rücklieferung Rechner (CH 2027) — ElCom 4-Komponenten, Messtarif, 8.1 % MwSt & PV-Minimalvergütung (EnG Art. 15 / EnV Art. 12a) 100 % lokal.",
+    "summaryTemplate": "CH Stromtarif 2027 ({kwh} kWh/Jahr): Energie {en} + Netz {gr} + Abgaben {ab} + Netzzuschlag {fed} + Messtarif {meter} = {net} exkl. MwSt + 8.1 % MwSt ({vat}) = {gross} brutto ({effUnit}) | PV-Einspeisung {pvKwh} kWh à {pvRate} = −{pvCredit} | Netto-Rechnung: {netBill}/Jahr ({netMo}/Mt.).",
+    "disclaimerShort": "Nur zur unverbindlichen lokalen Orientierung · Keine Energie- oder Rechtsberatung · ElCom 2027 (strompreis.elcom.admin.ch), Art. 35 & 15 EnG, Art. 12a EnV (Stand 01.01.2027; BFE Q4 2026 folgt am 15.01.2027).",
     "csvColItem": "Position",
     "csvColValue": "Wert",
     "csvColUnit": "Einheit",
     "csvRowKwh": "Jahresverbrauch",
     "csvRowEnergyRp": "Energietarif (Netto)",
-    "csvRowGridRp": "Netznutzungstarif inkl. 0.41 Rp. Stromreserve (Netto)",
+    "csvRowGridRp": "Netznutzungstarif inkl. Swissgrid-Abgaben (Netto)",
     "csvRowAbgabenRp": "Abgaben an Gemeinwesen (Netto)",
-    "csvRowFederalRp": "Bundes-Netzzuschlag 2026 (Art. 35 EnG)",
+    "csvRowFederalRp": "Bundes-Netzzuschlag 2027 (Art. 35 EnG)",
     "csvRowEnergyChf": "Energiekosten (Netto/Jahr)",
     "csvRowGridChf": "Netznutzungskosten (Netto/Jahr)",
     "csvRowAbgabenChf": "Gemeinde-Abgaben (Netto/Jahr)",
@@ -1233,12 +1233,12 @@ const messages = {
     "csvRowVat": "Mehrwertsteuer 8.1 % (Jahr)",
     "csvRowGrossTotal": "Brutto-Bezugskosten inkl. MwSt (Jahr)",
     "csvRowEffGrossUnit": "Effektiver Strompreis (Brutto)",
-    "csvRowPvTier": "PV-Anlagenklasse (EnV Art. 12 Abs. 1bis)",
+    "csvRowPvTier": "PV-Anlagenklasse (EnV Art. 12a)",
     "csvRowPvExport": "PV-Einspeisung (Jahr)",
     "csvRowPvRefPrice": "BFE-Referenz-Marktpreis (Jahresschätzung)",
     "csvRowPvEffectiveRate": "Angewandter PV-Vergütungssatz",
     "csvRowPvCredit": "PV-Einspeisegutschrift (Jahr)",
-    "csvRowPvFloorBonus": "Schutzgewinn durch 2026er Minimalvergütung",
+    "csvRowPvFloorBonus": "Schutzgewinn durch gesetzliche Minimalvergütung",
     "csvRowNetAnnual": "Netto-Jahresrechnung (Brutto minus PV)",
     "csvRowNetMonthly": "Netto-Monatsbetrag",
     "csvUnitKwhYr": "kWh/Jahr",
@@ -1246,12 +1246,12 @@ const messages = {
     "csvUnitChfYr": "CHF/Jahr",
     "csvUnitChfMo": "CHF/Monat",
     "csvUnitTier": "Klasse",
-    "rulesHeading": "ElCom-Strompreise 2026, Netzzuschlag & 8.1 % MwSt",
-    "rulesBody": "Gemäss ElCom-Medienmitteilung vom 09.09.2025 und Tarifdeklaration 2026 liegt der Schweizer Median-Gesamttarif 2026 für H4 (4'500 kWh/Jahr; offizielle Profile: H2 = 2'500, H4 = 4'500, H8 = 7'500, H7 = 13'000 kWh) bei 27.7 Rp./kWh exkl. MwSt. Der ausgewiesene Netznutzungstarif (Median 10.75 Rp./kWh) enthält bereits die Swissgrid-Stromreserve (0.41 Rp./kWh), SDL sowie 0.05 Rp./kWh solidarisierte Kosten und wird nicht doppelt addiert. Ab 2026 wird der Messtarif (Median 74.40 CHF/Jahr) separat ausgewiesen. Zusätzlich gilt bundesweit der Netzzuschlag von 2.30 Rp./kWh (Art. 35 EnG); auf das gesamte Zwischentotal fällt 8.1 % MwSt an.",
-    "scopeHeading": "2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis)",
-    "scopeBody": "Seit dem 01.01.2026 (Mantelerlass) richtet sich die Solar-Rücklieferung nach dem vierteljährlich gemittelten BFE-Referenz-Marktpreis (auf 3 Dezimalstellen publiziert, z. B. Q1 2026: 10.266 Rp./kWh, Q2 2026: 3.896 Rp./kWh), abgesichert durch quartalsweise Minimalvergütungen: < 30 kW = 6.00 Rp./kWh, 30–<150 kW Volleinspeiser (ohne Eigenverbrauch) = 6.20 Rp./kWh, ≥ 150 kW = keine Minimalvergütung. Hinweis (ElCom FAQ 2026 §1.6): Anlagen von 30–<150 kW mit Eigenverbrauch erhalten eine degressive Minimalvergütung von 180 ÷ Leistung (kW) Rp./kWh (z. B. 3.00 Rp. bei 60 kW). Ein einzelner Jahres-Referenzpreis ist eine vereinfachte Jahresschätzung; die PV-Werte in den H8/H7-Presets sind frei editierbare Beispielannahmen.",
+    "rulesHeading": "ElCom-Strompreise 2027 (vs. 2026), Netzzuschlag & 8.1 % MwSt",
+    "rulesBody": "Gemäss ElCom-Medienmitteilung vom 08.09.2026 sinkt der Schweizer Median-Gesamttarif 2027 für H4 (4'500 kWh/Jahr; offizielle Profile: H2 = 2'500, H4 = 4'500, H8 = 7'500, H7 = 13'000 kWh) auf 26.5 Rp./kWh exkl. MwSt (~CHF 1'194/Jahr; 2026: 27.7 Rp.). Einzelmediane 2027: Energie 11.35 Rp./kWh (2026: 12.11), Netznutzung 10.94 Rp./kWh (2026: 10.75; enthält bereits Swissgrid 2027: 0.17 Rp. Stromreserve, 0.19 Rp. SDL & 0.19 Rp. solidarisierte Kosten = 0.55 Rp. — keine Doppelzählung), Gemeindeabgaben 1.00 Rp./kWh und separater Messtarif CHF 78.48/Jahr (2026: CHF 74.40). Bundesweit unverändert: Netzzuschlag 2.30 Rp./kWh (Art. 35 EnG) und 8.1 % MwSt. Das historische Regelwerk 2026 bleibt im Engine-Kern getrennt erhalten.",
+    "scopeHeading": "PV-Vergütung 2027 (Viertelstunden-Spot & EnV Art. 12a Minimalvergütung)",
+    "scopeBody": "Ab 01.01.2027 richtet sich die gesetzliche Rückliefervergütung bei Anlagen mit Smart Meter nach dem viertelstündlichen Day-Ahead-Spotmarktpreis zum Zeitpunkt der Einspeisung (ohne Smart Meter gilt 2027 übergangsweise der quartalsweise Referenz-Marktpreis; 2026 galt generell der Quartals-Referenzpreis). Die gesetzliche Minimalvergütung (EnV Art. 12a) wirkt als quartalsweiser Differenzausgleich auf Basis des BFE-Referenz-Marktpreises: < 30 kW = 6.00 Rp./kWh, 30–<150 kW Volleinspeiser = 6.20 Rp./kWh, 30–<150 kW mit Eigenverbrauch = 180 ÷ kW Rp./kWh (nur im Text erläutert), ≥ 150 kW = keine Minimalvergütung. Hinweis: Der BFE-Referenzpreis für Q4 2026 wird erst am 15.01.2027 publiziert (bisher publiziert: Q1 2026 10.266, Q2 3.896, Q3 8.540 Rp./kWh). Ein einzelner Jahreswert ist eine vereinfachte Jahresschätzung.",
     "disclaimerHeading": "Rechtlicher Hinweis & Datenschutz",
-    "disclaimerBody": "Nur zur unverbindlichen lokalen Orientierung — keine verbindliche Tarif-, Energie- oder Rechtsberatung. Massgeblich sind die veröffentlichten Tarifblätter Ihres lokalen Verteilnetzbetreibers (VNB) sowie strompreis.elcom.admin.ch und bfe.admin.ch (Stand 01.01.2026). 100 % Offline-Berechnung im Browser; beim Teilen werden persönliche Verbrauchs- und Tarifdaten standardmässig ausgeblendet.",
+    "disclaimerBody": "Nur zur unverbindlichen lokalen Orientierung — keine verbindliche Tarif-, Energie- oder Rechtsberatung. Massgeblich sind die veröffentlichten Tarifblätter Ihres lokalen Verteilnetzbetreibers (VNB) sowie strompreis.elcom.admin.ch und bfe.admin.ch (Stand 01.01.2027). 100 % Offline-Berechnung im Browser; beim Teilen werden persönliche Verbrauchs- und Tarifdaten standardmässig ausgeblendet.",
     "pastTitle": "Versionsverlauf",
     "pastCurrent": "Aktuelle Version",
     "pastHint": "Öffnen Sie eine feste Version in einem neuen Tab mit eigenen Einstellungen oder laden Sie deren HTML-Datei herunter. Ihre aktuelle App bleibt unverändert.",
@@ -1282,8 +1282,8 @@ const messages = {
   "en": {
     "name": "English",
     "appTitle": "Swiss Electricity & Solar",
-    "regionBadge": "CH · 2026",
-    "lawReviewText": "2026 Swiss ElCom & EnG rates effective 2026-01-01 (Netzzuschlag 2.30 Rp., Grid incl. 0.41 Rp. Stromreserve, 8.1% VAT, PV floor from 6.00 Rp./kWh). From 2027, verify updated tariffs at strompreis.elcom.admin.ch & bfe.admin.ch.",
+    "regionBadge": "CH · 2027",
+    "lawReviewText": "2027 Swiss ElCom & EnG rates effective 2027-01-01 (Netzzuschlag 2.30 Rp., Grid incl. 0.17 Rp. Stromreserve / 0.19 SDL / 0.19 solid., Meter CHF 78.48/yr, 8.1% VAT, PV floor EnV Art. 12a from 6.00 Rp./kWh; 2026 ruleset preserved separately). From 2028, verify updated tariffs at strompreis.elcom.admin.ch & bfe.admin.ch.",
     "language": "Language",
     "auto": "Automatic",
     "help": "Help & Settings",
@@ -1304,7 +1304,7 @@ const messages = {
     "orphanLockConfirmBtn": "Other tabs closed — unlock",
     "mirrorSyncWarn": "Saved in v2 (v1 compatibility mirror sync limited).",
     "errorRecovery": "Unexpected error. Reset inputs or reload the page.",
-    "dateNotApplicableHint": "The evaluation date is outside the covered 2026 Swiss tariff year.",
+    "dateNotApplicableHint": "The evaluation date is outside the covered 2026–2027 Swiss tariff years.",
     "heroLabel": "Net Annual Electricity Bill (incl. 8.1% VAT − PV)",
     "perMonthSuffix": " / mo",
     "perYearSuffix": " / yr",
@@ -1327,20 +1327,20 @@ const messages = {
     "kpiPvFloorSubFmt": "Floor {rate} active (+{bonus})",
     "kpiPvMarketSubFmt": "Market rate {rate}",
     "kpiFedLeviesLabel": "Netzzuschlag (Federal)",
-    "kpiFedLeviesSub": "Art. 35 EnG (Grid incl. 0.41 Reserve)",
+    "kpiFedLeviesSub": "Art. 35 EnG (Grid incl. 0.55 Swissgrid)",
     "insightStandardFmt": "Importing {kwh} kWh/yr costs {gross} gross ({effUnit} incl. 8.1% VAT, including {fed} Netzzuschlag). With no solar export, that equals {monthly}/mo.",
     "insightZeroKwhFmt": "At 0 kWh import, only the annual meter fee applies: {gross}/yr ({monthly}/mo incl. 8.1% VAT).",
-    "insightPvFloorFmt": "Your {pvKwh} kWh solar export triggers the 2026 statutory floor ({pvRate}, +{bonus} protection, simplified annual estimate) → {pvCredit} credit. Net bill: {netBill}/yr ({netMo}/mo).",
-    "insightPvMarketFmt": "Your {pvKwh} kWh solar export is paid at the BFE reference price ({pvRate}, annual estimate) → {pvCredit} credit. Net bill: {netBill}/yr ({netMo}/mo).",
+    "insightPvFloorFmt": "Your {pvKwh} kWh solar export triggers the statutory floor ({pvRate}, +{bonus} protection, simplified annual estimate under EnV Art. 12a) → {pvCredit} credit. Net bill: {netBill}/yr ({netMo}/mo).",
+    "insightPvMarketFmt": "Your {pvKwh} kWh solar export is paid at the reference price ({pvRate}, simplified annual estimate) → {pvCredit} credit. Net bill: {netBill}/yr ({netMo}/mo).",
     "insightSurplusFmt": "Your solar feed-in credit ({pvCredit}) exceeds your gross import bill ({gross}) → net annual surplus of {surplus} ({netMo}/mo).",
     "insightExactZeroFmt": "Exact balance (CHF 0.00): gross import ({gross}) and solar feed-in credit ({pvCredit}) cancel out to the exact Rappen.",
-    "presetLabel": "ElCom Household Profiles (CH 2026 · Illustrative PV)",
+    "presetLabel": "ElCom Household Profiles (CH 2027 · Illustrative PV)",
     "presetH2": "H2 · 2,500",
     "presetH4": "H4 · 4,500",
     "presetH8": "H8 · 7,500 + PV",
     "presetH7": "H7 · 13,000 + PV",
-    "statutoryBoxTitle": "2026: Netzzuschlag 2.30 Rp. (Grid incl. 0.41 Rp. Stromreserve) · 8.1% VAT",
-    "statutoryBoxDetail": "ElCom 2026 H4 median: 27.7 Rp. excl. VAT · EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis PV floor (quarterly; 30–<150 kW w/ self-use = 180 ÷ kW Rp.).",
+    "statutoryBoxTitle": "2027: Netzzuschlag 2.30 Rp. (Grid incl. 0.17 Reserve, 0.19 SDL, 0.19 solid.) · 8.1% VAT",
+    "statutoryBoxDetail": "ElCom 2027 H4 median: 26.5 Rp. excl. VAT (Meter CHF 78.48/yr) · EnG Art. 15 / EnV Art. 12a PV floor (2027 15-min spot + quarterly diff.; BFE Q4 2026 due 2027-01-15).",
     "annualKwhLabel": "Annual Import (kWh)",
     "meterFeeLabel": "Meter Fee Net (CHF/yr)",
     "energyRpLabel": "Energy (Rp./kWh)",
@@ -1348,7 +1348,7 @@ const messages = {
     "abgabenRpLabel": "Municipal (Rp.)",
     "pvExportKwhLabel": "PV Export (kWh/yr)",
     "pvRefPriceLabel": "BFE Ref. Price (Rp./kWh)",
-    "pvTierLabel": "PV Tier (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis · Annual Est.)",
+    "pvTierLabel": "PV Tier (EnG Art. 15 Abs. 1bis / EnV Art. 12a · Annual Est.)",
     "tierLt30": "< 30 kW · min 6.00 Rp.",
     "tierFull30to150": "30–<150 kW full · 6.20",
     "tierGe150": "≥ 150 kW · Market rate",
@@ -1360,7 +1360,7 @@ const messages = {
     "invalidRpFmt": "Enter a valid Rp./kWh value from {min} to {max} (up to 2 decimals).",
     "invalidRp3Fmt": "Enter a valid BFE reference price from {min} to {max} Rp./kWh (up to 3 decimals).",
     "invalidChfFmt": "Enter a valid CHF amount from {min} to {max} (up to 2 decimals).",
-    "formulaRuleBar": "Exact Swiss Rappen math (BigInt HALF_UP) · ElCom 2026 · 8.1% VAT · EnG Art. 15 Abs. 1bis",
+    "formulaRuleBar": "Exact Swiss Rappen math (BigInt HALF_UP) · ElCom 2027 · 8.1% VAT · EnG Art. 15 / EnV Art. 12a",
     "traceLabel": "Active ruleset:",
     "shareIncludeScenarioLabel": "Include my usage, tariff rates & # link when sharing",
     "shareResultBtn": "Share",
@@ -1371,23 +1371,23 @@ const messages = {
     "printBtn": "Print",
     "printAria": "Print A4 summary",
     "reset": "Reset",
-    "resetDone": "Reset to ElCom 2026 default H4 profile (4,500 kWh/yr).",
+    "resetDone": "Reset to ElCom 2027 default H4 profile (4,500 kWh/yr).",
     "shareSuccess": "Summary ready to share.",
     "copied": "Breakdown copied.",
     "copiedSuccess": "Breakdown & link copied.",
     "copyFallback": "Automatic copy unavailable — copy the selected text below.",
     "copyManualHint": "Select and copy the breakdown:",
-    "sharePublicText": "Switzerland 2026 Municipal Electricity Tariff & Solar Feed-In Simulator — ElCom 4-component breakdown, 8.1% VAT & 2026 PV minimum guarantee (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis), 100% offline.",
-    "summaryTemplate": "CH Electricity 2026 ({kwh} kWh/yr): Energy {en} + Grid {gr} + Municipal {ab} + Netzzuschlag {fed} + Meter {meter} = {net} excl. VAT + 8.1% VAT ({vat}) = {gross} gross ({effUnit}) | PV export {pvKwh} kWh @ {pvRate} = −{pvCredit} | Net bill: {netBill}/yr ({netMo}/mo).",
-    "disclaimerShort": "For local estimation only · Not energy or legal advice · ElCom 2026 tariffs (strompreis.elcom.admin.ch), Art. 35 & 15 Abs. 1bis EnG, Art. 12 Abs. 1bis EnV (eff. 2026-01-01).",
+    "sharePublicText": "Switzerland 2027 Municipal Electricity Tariff & Solar Feed-In Simulator — ElCom 4-component breakdown, metering fee, 8.1% VAT & PV minimum guarantee (EnG Art. 15 / EnV Art. 12a), 100% offline.",
+    "summaryTemplate": "CH Electricity 2027 ({kwh} kWh/yr): Energy {en} + Grid {gr} + Municipal {ab} + Netzzuschlag {fed} + Meter {meter} = {net} excl. VAT + 8.1% VAT ({vat}) = {gross} gross ({effUnit}) | PV export {pvKwh} kWh @ {pvRate} = −{pvCredit} | Net bill: {netBill}/yr ({netMo}/mo).",
+    "disclaimerShort": "For local estimation only · Not energy or legal advice · ElCom 2027 tariffs (strompreis.elcom.admin.ch), Art. 35 & 15 EnG, Art. 12a EnV (eff. 2027-01-01; BFE Q4 2026 due 2027-01-15).",
     "csvColItem": "Item",
     "csvColValue": "Value",
     "csvColUnit": "Unit",
     "csvRowKwh": "Annual grid consumption",
     "csvRowEnergyRp": "Municipal energy tariff (net)",
-    "csvRowGridRp": "Grid usage tariff incl. 0.41 Rp. Stromreserve (net)",
+    "csvRowGridRp": "Grid usage tariff incl. Swissgrid levies (net)",
     "csvRowAbgabenRp": "Municipal levies / Abgaben (net)",
-    "csvRowFederalRp": "2026 federal Netzzuschlag (Art. 35 EnG)",
+    "csvRowFederalRp": "2027 federal Netzzuschlag (Art. 35 EnG)",
     "csvRowEnergyChf": "Energy cost (net/year)",
     "csvRowGridChf": "Grid usage cost (net/year)",
     "csvRowAbgabenChf": "Municipal levies cost (net/year)",
@@ -1397,12 +1397,12 @@ const messages = {
     "csvRowVat": "Swiss VAT 8.1% (year)",
     "csvRowGrossTotal": "Gross electricity import bill incl. VAT (year)",
     "csvRowEffGrossUnit": "Effective all-in unit rate (gross)",
-    "csvRowPvTier": "PV system tier (EnV Art. 12 Abs. 1bis)",
+    "csvRowPvTier": "PV system tier (EnV Art. 12a)",
     "csvRowPvExport": "Rooftop solar export (year)",
     "csvRowPvRefPrice": "BFE reference market price (annual estimate)",
     "csvRowPvEffectiveRate": "Effective PV feed-in rate applied",
     "csvRowPvCredit": "Annual solar feed-in credit",
-    "csvRowPvFloorBonus": "2026 statutory floor protection gain",
+    "csvRowPvFloorBonus": "Statutory floor protection gain",
     "csvRowNetAnnual": "Net annual bill (gross minus PV credit)",
     "csvRowNetMonthly": "Net monthly amount",
     "csvUnitKwhYr": "kWh/year",
@@ -1410,12 +1410,12 @@ const messages = {
     "csvUnitChfYr": "CHF/year",
     "csvUnitChfMo": "CHF/month",
     "csvUnitTier": "tier",
-    "rulesHeading": "ElCom 2026 Tariff Structure, Netzzuschlag & 8.1% VAT",
-    "rulesBody": "Per the ElCom release of 9 Sept 2025 and 2026 Tarifdeklaration, the national median total tariff for H4 (4,500 kWh/yr; official profiles: H2 = 2,500, H4 = 4,500, H8 = 7,500, H7 = 13,000 kWh) is 27.7 Rp./kWh excl. VAT. ElCom's published Grid Usage tariff (median 10.75 Rp./kWh) already includes the Swissgrid Stromreserve (0.41 Rp./kWh), SDL, and 0.05 Rp./kWh solidarisierte Kosten — it is never double-counted. Starting 2026, metering costs (median CHF 74.40/yr) are unbundled. Only the nationwide Netzzuschlag (2.30 Rp./kWh, Art. 35 EnG) is added on top; 8.1% Swiss VAT applies to the entire net subtotal.",
-    "scopeHeading": "2026 Solar Feed-In Minimum Guarantee (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis)",
-    "scopeBody": "Effective 1 January 2026 (Mantelerlass), solar feed-in defaults to the BFE quarterly average reference market price (published to 3 decimals, e.g., Q1 2026: 10.266 Rp./kWh, Q2 2026: 3.896 Rp./kWh), backed by quarterly statutory floors: < 30 kW = 6.00 Rp./kWh, 30–<150 kW full feed-in (no self-consumption) = 6.20 Rp./kWh, ≥ 150 kW = no statutory floor. Note (ElCom 2026 FAQ §1.6): systems of 30–<150 kW with self-consumption receive a pro-rated floor of 180 ÷ P (kW) Rp./kWh (e.g., 3.00 Rp. at 60 kW). Entering a single annual BFE price is a simplified annual estimate; PV export figures in the H8/H7 presets are illustrative user-editable simulation assumptions.",
+    "rulesHeading": "ElCom 2027 Tariff Structure (vs. 2026), Netzzuschlag & 8.1% VAT",
+    "rulesBody": "Per the ElCom release of 8 Sept 2026, the national median total tariff for H4 (4,500 kWh/yr; official profiles: H2 = 2,500, H4 = 4,500, H8 = 7,500, H7 = 13,000 kWh) falls to 26.5 Rp./kWh excl. VAT (~CHF 1,194/yr; 2026: 27.7 Rp.). 2027 component medians: Energy 11.35 Rp./kWh (2026: 12.11), Grid Usage 10.94 Rp./kWh (2026: 10.75; already includes Swissgrid 2027: 0.17 Rp. Stromreserve, 0.19 Rp. SDL & 0.19 Rp. solidarisierte Kosten = 0.55 Rp. — never double-counted), Municipal levies 1.00 Rp./kWh, and unbundled metering fee CHF 78.48/yr (2026: CHF 74.40). Nationwide unchanged: Netzzuschlag 2.30 Rp./kWh (Art. 35 EnG) and 8.1% VAT. The historical 2026 ruleset remains preserved separately in the engine.",
+    "scopeHeading": "2027 Solar Feed-In (15-Min Spot & EnV Art. 12a Minimum Guarantee)",
+    "scopeBody": "From 1 January 2027, statutory fallback feed-in for Smart Meter installations shifts to the quarter-hourly Day-Ahead spot market price at the time of actual export (plants without Smart Meters retain the quarterly reference price during the 2027 transition; 2026 used the quarterly reference price). Under EnV Art. 12a, the statutory floor acts as a quarterly difference premium based on the BFE quarterly reference market price: < 30 kW = 6.00 Rp./kWh, 30–<150 kW full feed-in = 6.20 Rp./kWh, 30–<150 kW with self-consumption = 180 ÷ P (kW) Rp./kWh (disclosed in text), ≥ 150 kW = no statutory floor. Note: BFE Q4 2026 reference price is scheduled for publication on 2027-01-15 (published so far: Q1 2026 10.266, Q2 3.896, Q3 8.540 Rp./kWh). Entering a single annual price is a simplified annual estimate.",
     "disclaimerHeading": "Legal Disclaimer & Local Privacy",
-    "disclaimerBody": "For local informational estimation only — not binding energy, tariff, or legal advice. Always check your local distribution grid operator's (VNB) published price sheet alongside strompreis.elcom.admin.ch and bfe.admin.ch (as of 2026-01-01). 100% client-side offline calculation; personal usage and tariff rates are omitted from shared links unless you explicitly opt in.",
+    "disclaimerBody": "For local informational estimation only — not binding energy, tariff, or legal advice. Always check your local distribution grid operator's (VNB) published price sheet alongside strompreis.elcom.admin.ch and bfe.admin.ch (as of 2027-01-01). 100% client-side offline calculation; personal usage and tariff rates are omitted from shared links unless you explicitly opt in.",
     "pastTitle": "Version history",
     "pastCurrent": "Current version",
     "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
@@ -7377,22 +7377,22 @@ function mountCalculatorWorkbench(config) {
   "LAW_META": {
     "region": "CH",
     "jurisdiction": "CH-National",
-    "taxYear": 2026,
-    "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
+    "taxYear": 2027,
+    "effectiveFrom": "2027-01-01",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
     "authority": "Eidgenössische Elektrizitätskommission (ElCom) · Bundesamt für Energie (BFE) · Swissgrid",
     "officialUrl": "https://www.strompreis.elcom.admin.ch/",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Zurich",
     "sources": [
-      "ElCom Medienmitteilung vom 09.09.2025 & Tarifdeklaration 2026 (strompreis.elcom.admin.ch): Schweizer Median Haushalt H4 (4'500 kWh/Jahr) Gesamttarif 27.7 Rp./kWh exkl. MwSt; Einzelmediane 2026: Energie 12.11 Rp./kWh, Netznutzung 10.75 Rp./kWh (inkl. 0.41 Rp./kWh Swissgrid Stromreserve, SDL & 0.05 Rp./kWh solidarisierte Kosten), separater Messtarif 74.40 CHF/Jahr (~1.65 Rp./kWh), Abgaben an Gemeinwesen ~1.00 Rp./kWh; offizielle ElCom-Profile: H2 = 2'500 kWh, H4 = 4'500 kWh, H8 = 7'500 kWh, H7 = 13'000 kWh",
-      "Bundesgesetz über die Energie (Art. 35 EnG, Pronovo): Bundes-Netzzuschlag 2.30 Rp./kWh (gesetzliches Maximum, unverändert 2026) — wird zusätzlich zu Energie, Netznutzung (inkl. 0.41 Rp./kWh Stromreserve WResV), Gemeindeabgaben und Messtarif erhoben",
-      "Mehrwertsteuergesetz (MWSTG, seit 01.01.2024): Normalsatz 8.1 % MwSt auf das Zwischentotal exkl. MwSt (exakte Rappenrechnung auf Bank-/QR-Rechnungen)",
-      "Energiegesetz (Art. 15 Abs. 1bis EnG) & Energieverordnung (Art. 12 Abs. 1bis EnV, Mantelerlass ab 01.01.2026, bfe.admin.ch & ElCom FAQ 2026 §1.6): Rückliefervergütung nach vierteljährlich gemitteltem BFE-Referenz-Marktpreis (3 Dezimalstellen in Rp./kWh, z. B. Q1 2026: 10.266 Rp., Q2 2026: 3.896 Rp.) mit gesetzlicher Minimalvergütung: < 30 kW = 6.00 Rp./kWh; 30–<150 kW ohne Eigenverbrauch (Volleinspeiser) = 6.20 Rp./kWh; 30–<150 kW mit Eigenverbrauch = 180 / P Rp./kWh; ≥ 150 kW = keine Minimalvergütung"
+      "ElCom Medienmitteilung vom 08.09.2026 «Leicht sinkende Strompreise 2027» & Tarifdeklaration (strompreis.elcom.admin.ch): Schweizer Median Haushalt H4 (4'500 kWh/Jahr) Gesamttarif 2027: 26.5 Rp./kWh exkl. MwSt (~CHF 1'194/Jahr); Einzelmediane 2027: Energie 11.35 Rp./kWh, Netznutzung 10.94 Rp./kWh (inkl. Swissgrid 2027: 0.17 Rp./kWh Stromreserve, 0.19 Rp./kWh SDL & 0.19 Rp./kWh solidarisierte Kosten = 0.55 Rp./kWh), separater Messtarif 78.48 CHF/Jahr (~1.74 Rp./kWh), Abgaben an Gemeinwesen 1.00 Rp./kWh (Historischer Stand 2026 getrennt in ch-elcom-2026 erhalten: Energie 12.11, Netz 10.75 inkl. 0.41 Reserve, Messtarif 74.40 CHF/Jahr)",
+      "Bundesgesetz über die Energie (Art. 35 EnG, Pronovo): Bundes-Netzzuschlag 2.30 Rp./kWh (gesetzliches Maximum, unverändert 2026–2027) — wird zusätzlich zu Energie, Netznutzung, Gemeindeabgaben und Messtarif erhoben",
+      "Mehrwertsteuergesetz (MWSTG, ESTV, unverändert 2024–2027): Normalsatz 8.1 % MwSt auf das Zwischentotal exkl. MwSt (exakte Rappenrechnung auf Bank-/QR-Rechnungen)",
+      "Energiegesetz (Art. 15 Abs. 1bis EnG) & Energieverordnung (EnV Art. 12 Abs. 1bis [2026] / Art. 12a [ab 01.01.2027], bfe.admin.ch & ElCom FAQ): Ab 01.01.2027 gilt bei Smart Metern der viertelstündliche Day-Ahead-Spotmarktpreis (Übergangsfrist ohne Smart Meter: quartalsweiser Referenz-Marktpreis); gesetzliche Minimalvergütung als Quartals-Differenzprämie auf Basis BFE-Referenz-Marktpreis (Q4 2026 Publikation gemäss BFE am 15.01.2027 ausstehend): < 30 kW = 6.00 Rp./kWh; 30–<150 kW Volleinspeiser = 6.20 Rp./kWh; 30–<150 kW mit Eigenverbrauch = 180 / P Rp./kWh; ≥ 150 kW = keine Minimalvergütung"
     ],
     "exclusions": [
-      "Simuliert die 4-Komponenten-Struktur der Schweizer Grundversorgung (ElCom 2026: Netznutzung enthält bereits 0.41 Rp./kWh Stromreserve, SDL & solidarisierte Kosten) zuzüglich separatem Messtarif, 2.30 Rp./kWh Bundes-Netzzuschlag, 8.1 % MwSt und einer vereinfachten Jahresschätzung der 2026er PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis; die gesetzliche Minimalvergütung greift real quartalsweise). Anlagen 30–<150 kW mit Eigenverbrauch (pro-rata 180 / P Rp./kWh), HT/NT-Zeitfenster, Leistungstarife und HKN-Vergütungen werden nicht separat modelliert; private PV-Gutschriften werden ohne MwSt ausgewiesen"
+      "Simuliert die 4-Komponenten-Struktur der Schweizer Grundversorgung (ElCom 2027: Netznutzung enthält bereits 0.17 Rp./kWh Stromreserve, 0.19 Rp./kWh SDL & 0.19 Rp./kWh solidarisierte Kosten; historisches Regelwerk 2026 separat hinterlegt) zuzüglich separatem Messtarif, 2.30 Rp./kWh Bundes-Netzzuschlag, 8.1 % MwSt und einer vereinfachten Jahresschätzung der PV-Minimalvergütung (EnG Art. 15 Abs. 1bis / EnV Art. 12a). Viertelstündliche Spotmarktprofile ab 2027, quartalsweise Differenzabrechnung, Anlagen 30–<150 kW mit Eigenverbrauch (180 / P Rp./kWh), HT/NT-Zeitfenster, Leistungstarife und HKN-Vergütungen werden nicht separat modelliert; private PV-Gutschriften werden ohne MwSt ausgewiesen; BFE Q4-2026-Referenzpreis erscheint am 15.01.2027"
     ],
     "assumptions": [
       "Alle Geldbeträge werden exakt in Schweizer Rappen (CHF 0.01, BigInt, HALF_UP) berechnet — entsprechend Schweizer QR-/Bankrechnungen (keine 5-Rappen-Barrung); der BFE-Referenz-Marktpreis unterstützt 3 Dezimalstellen (0.001 Rp./kWh); 8.1 % MwSt wird auf das Zwischentotal exkl. MwSt berechnet (× 81 / 1000)"
@@ -7404,6 +7404,12 @@ function mountCalculatorWorkbench(config) {
       "from": "2026-01-01",
       "toExclusive": "2027-01-01",
       "paramsRef": "ch2026"
+    },
+    {
+      "id": "ch-elcom-2027",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "ch2027"
     }
   ],
   "format": {
@@ -7431,7 +7437,7 @@ function mountCalculatorWorkbench(config) {
       "scale": 2,
       "min": "0",
       "max": "8000",
-      "default": "12.11",
+      "default": "11.35",
       "allowGrouping": false,
       "privacy": "private",
       "required": true
@@ -7442,7 +7448,7 @@ function mountCalculatorWorkbench(config) {
       "scale": 2,
       "min": "0",
       "max": "5000",
-      "default": "10.75",
+      "default": "10.94",
       "allowGrouping": false,
       "privacy": "private",
       "required": true
@@ -7463,7 +7469,7 @@ function mountCalculatorWorkbench(config) {
       "type": "money",
       "min": "0",
       "max": "200000",
-      "default": "74.40",
+      "default": "78.48",
       "allowGrouping": false,
       "privacy": "private",
       "required": true
@@ -7508,10 +7514,10 @@ function mountCalculatorWorkbench(config) {
       "kind": "synthetic",
       "values": {
         "annualKwh": "2500",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "0",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -7522,10 +7528,10 @@ function mountCalculatorWorkbench(config) {
       "kind": "synthetic",
       "values": {
         "annualKwh": "4500",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "0",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -7536,10 +7542,10 @@ function mountCalculatorWorkbench(config) {
       "kind": "synthetic",
       "values": {
         "annualKwh": "7500",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "2500",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -7550,10 +7556,10 @@ function mountCalculatorWorkbench(config) {
       "kind": "synthetic",
       "values": {
         "annualKwh": "13000",
-        "energyRp": "12.11",
-        "gridRp": "10.75",
+        "energyRp": "11.35",
+        "gridRp": "10.94",
         "abgabenRp": "1.00",
-        "meterFeeAnnualChf": "74.40",
+        "meterFeeAnnualChf": "78.48",
         "pvExportKwh": "4500",
         "pvRefPriceRp": "5.500",
         "pvTier": "lt30"
@@ -7571,6 +7577,31 @@ function mountCalculatorWorkbench(config) {
       "maxPvRefPriceMRp": "40000",
       "netzzuschlagCRp": "230",
       "stromreserveInfoCRp": "41",
+      "vatRatePermille": "81",
+      "pvTierTable": {
+        "lt30": {
+          "floorMRp": "6000"
+        },
+        "full30to150": {
+          "floorMRp": "6200"
+        },
+        "ge150": {
+          "floorMRp": "0"
+        }
+      }
+    },
+    "ch2027": {
+      "maxAnnualKwh": "100000",
+      "maxEnergyCRp": "8000",
+      "maxGridCRp": "5000",
+      "maxAbgabenCRp": "2000",
+      "maxMeterFeeRappen": "200000",
+      "maxPvExportKwh": "100000",
+      "maxPvRefPriceMRp": "40000",
+      "netzzuschlagCRp": "230",
+      "stromreserveInfoCRp": "17",
+      "sdlInfoCRp": "19",
+      "solidarizedInfoCRp": "19",
       "vatRatePermille": "81",
       "pvTierTable": {
         "lt30": {
@@ -8202,7 +8233,12 @@ function mountCalculatorWorkbench(config) {
       "CH-STROM-13-HIGH-MUNICIPAL-TARIFF",
       "CH-STROM-14-LOW-HYDRO-CANTON",
       "CH-STROM-15-MAX-BOUNDARY-100000KWH",
-      "CH-STROM-16-TRUE-HALF-UP-MIDPOINTS"
+      "CH-STROM-16-TRUE-HALF-UP-MIDPOINTS",
+      "CH-STROM-17-2027-DEFAULT-H4-4500KWH-MEDIAN",
+      "CH-STROM-18-2027-H2-2500KWH-APT",
+      "CH-STROM-19-2027-H8-7500KWH-PV-FLOOR",
+      "CH-STROM-20-2027-H7-13000KWH-PV-4500",
+      "CH-STROM-21-2027-ZERO-KWH-METER-ONLY"
     ]
   },
   "acceptance": {
@@ -8225,9 +8261,11 @@ function mountCalculatorWorkbench(config) {
 <script>
 'use strict';
 
-// Single-source-of-truth adapter delegating all Switzerland 2026 ElCom Municipal Electricity Tariff
-// (Energy + Grid [incl. 0.41 Rp. Stromreserve] + Municipal Abgaben + Federal Netzzuschlag 2.30 Rp. + Meter Fee + 8.1% MwSt)
-// and 2026 EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis Solar PV Feed-In calculations to calculator-kit + descriptor.
+// Single-source-of-truth adapter delegating all Switzerland 2027 (with 2026 historical ruleset preserved)
+// ElCom Municipal Electricity Tariff (Energy + Grid [incl. Swissgrid Stromreserve, SDL & solidarisierte Kosten]
+// + Municipal Abgaben + Federal Netzzuschlag 2.30 Rp. + Meter Fee + 8.1% MwSt)
+// and EnG Art. 15 Abs. 1bis / EnV Art. 12a (2027) / Art. 12 Abs. 1bis (2026) Solar PV Feed-In calculations
+// to calculator-kit + descriptor.
 const ChStromCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
 const CK = isNodeCjs
@@ -8242,8 +8280,8 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const CH_PARAMS = DESCRIPTOR.params.ch2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const CH_PARAMS = DESCRIPTOR.params.ch2027 || DESCRIPTOR.params.ch2026;
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 const LAW_META = Object.freeze({
   region: 'CH',
@@ -8271,55 +8309,55 @@ const NETZZUSCHLAG_CRP = Number(CH_PARAMS.netzzuschlagCRp);
 
 const DEFAULT_STATE = Object.freeze({
   annualKwh: 4500,
-  energyCRp: 1211,
-  gridCRp: 1075,
+  energyCRp: 1135,
+  gridCRp: 1094,
   abgabenCRp: 100,
-  meterFeeAnnualRappen: 7440,
+  meterFeeAnnualRappen: 7848,
   pvExportKwh: 0,
   pvRefPriceMRp: 5500,
   pvTier: 'lt30'
 });
 
-// Official ElCom 2026 household consumption profiles (Tarifdeklaration p.6):
+// Official ElCom 2027 household consumption profiles (Tarifdeklaration p.6 + ElCom 2026-09-08 release):
 // H2 = 2,500 kWh, H4 = 4,500 kWh, H8 = 7,500 kWh, H7 = 13,000 kWh.
 // PV export amounts on H8/H7 presets are illustrative user-editable simulation assumptions.
 const PRESET_SCENARIOS = Object.freeze({
   h2: Object.freeze({
     annualKwh: 2500,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 0,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
   }),
   h4: Object.freeze({
     annualKwh: 4500,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 0,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
   }),
   h8: Object.freeze({
     annualKwh: 7500,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 2500,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
   }),
   h7: Object.freeze({
     annualKwh: 13000,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 4500,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'

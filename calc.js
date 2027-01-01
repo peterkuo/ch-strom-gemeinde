@@ -1,8 +1,10 @@
 'use strict';
 
-// Single-source-of-truth adapter delegating all Switzerland 2026 ElCom Municipal Electricity Tariff
-// (Energy + Grid [incl. 0.41 Rp. Stromreserve] + Municipal Abgaben + Federal Netzzuschlag 2.30 Rp. + Meter Fee + 8.1% MwSt)
-// and 2026 EnG Art. 15 Abs. 1bis / EnV Art. 12 Abs. 1bis Solar PV Feed-In calculations to calculator-kit + descriptor.
+// Single-source-of-truth adapter delegating all Switzerland 2027 (with 2026 historical ruleset preserved)
+// ElCom Municipal Electricity Tariff (Energy + Grid [incl. Swissgrid Stromreserve, SDL & solidarisierte Kosten]
+// + Municipal Abgaben + Federal Netzzuschlag 2.30 Rp. + Meter Fee + 8.1% MwSt)
+// and EnG Art. 15 Abs. 1bis / EnV Art. 12a (2027) / Art. 12 Abs. 1bis (2026) Solar PV Feed-In calculations
+// to calculator-kit + descriptor.
 const ChStromCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
 const CK = isNodeCjs
@@ -17,8 +19,8 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const CH_PARAMS = DESCRIPTOR.params.ch2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const CH_PARAMS = DESCRIPTOR.params.ch2027 || DESCRIPTOR.params.ch2026;
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 const LAW_META = Object.freeze({
   region: 'CH',
@@ -46,55 +48,55 @@ const NETZZUSCHLAG_CRP = Number(CH_PARAMS.netzzuschlagCRp);
 
 const DEFAULT_STATE = Object.freeze({
   annualKwh: 4500,
-  energyCRp: 1211,
-  gridCRp: 1075,
+  energyCRp: 1135,
+  gridCRp: 1094,
   abgabenCRp: 100,
-  meterFeeAnnualRappen: 7440,
+  meterFeeAnnualRappen: 7848,
   pvExportKwh: 0,
   pvRefPriceMRp: 5500,
   pvTier: 'lt30'
 });
 
-// Official ElCom 2026 household consumption profiles (Tarifdeklaration p.6):
+// Official ElCom 2027 household consumption profiles (Tarifdeklaration p.6 + ElCom 2026-09-08 release):
 // H2 = 2,500 kWh, H4 = 4,500 kWh, H8 = 7,500 kWh, H7 = 13,000 kWh.
 // PV export amounts on H8/H7 presets are illustrative user-editable simulation assumptions.
 const PRESET_SCENARIOS = Object.freeze({
   h2: Object.freeze({
     annualKwh: 2500,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 0,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
   }),
   h4: Object.freeze({
     annualKwh: 4500,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 0,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
   }),
   h8: Object.freeze({
     annualKwh: 7500,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 2500,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
   }),
   h7: Object.freeze({
     annualKwh: 13000,
-    energyCRp: 1211,
-    gridCRp: 1075,
+    energyCRp: 1135,
+    gridCRp: 1094,
     abgabenCRp: 100,
-    meterFeeAnnualRappen: 7440,
+    meterFeeAnnualRappen: 7848,
     pvExportKwh: 4500,
     pvRefPriceMRp: 5500,
     pvTier: 'lt30'
